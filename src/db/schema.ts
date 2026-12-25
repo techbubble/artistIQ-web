@@ -38,8 +38,8 @@ export const dnas = pgTable("dnas", {
   ownerId: uuid("owner_id").notNull().references(() => users.id, { onDelete: "cascade" }),
   name: text("name").notNull(),
   slug: text("slug").notNull(),
-  /** Stable identity, like a wallet address. Derives the sigil. */
-  address: text("address").notNull(),
+  /** Stable identity, like a wallet address. Derived from the first learned strand; null until learned. */
+  address: text("address"),
   /** Who is credited on every drawing made with this DNA. */
   artistName: text("artist_name").notNull(),
   /** Set when the DNA was learned from a bundled demo set (public-domain works). */

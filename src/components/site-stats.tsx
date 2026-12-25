@@ -17,7 +17,7 @@ export async function SiteStats() {
   ];
   return (
     <section className="space-y-6">
-      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4 lg:grid-cols-7">
+      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-4 lg:grid-cols-7 [&>*:last-child]:col-span-2 sm:[&>*:last-child]:col-span-1">
         {items.map((i) => (
           <div key={i.label} className="space-y-1 bg-surface p-5">
             <p className="text-4xl font-semibold leading-none tracking-tight tabular-nums">{fmt(i.value)}</p>

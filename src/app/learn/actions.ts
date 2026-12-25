@@ -7,11 +7,11 @@ import { head } from "@vercel/blob";
 import { db, dnas, artworks, drawings } from "@/db";
 import { requireArtist } from "@/lib/auth/session";
 import { buildDna, refineDna, getOwnedDna } from "@/lib/dna/build";
-import { makeAddress } from "@/lib/dna/identity";
 import { MAX_ARTWORKS, MIN_ARTWORKS } from "@/lib/dna/types";
 import { getDemoArtist } from "@/lib/demo";
+import { pendingAddress } from "@/lib/dna/identity";
 import { deleteBlobs } from "@/lib/storage";
-import { randomHex, slugify } from "@/lib/util";
+import { slugify } from "@/lib/util";
 
 export type FormState = { error?: string };
 
@@ -31,7 +31,7 @@ export async function createDna(_: FormState, form: FormData): Promise<FormState
 
   const [dna] = await db.insert(dnas).values({
     ownerId: user.id, name, slug,
-    address: makeAddress(`${user.id}:${slug}:${randomHex(16)}`),
+    address: pendingAddress(),
     artistName: demo ? demo.name : user.displayName,
     demoArtist: demo?.slug ?? null,
     status: demo ? "building" : "draft",

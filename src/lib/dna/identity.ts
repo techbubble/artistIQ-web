@@ -22,6 +22,10 @@ export function makeAddress(seed: string) {
   return "dna1" + body + check;
 }
 
+/** Until a DNA has learned, its address column holds a non-dna1 placeholder (or null). */
+export const isMinted = (a: string | null | undefined): a is string => !!a && a.startsWith("dna1");
+export const pendingAddress = () => "pending-" + crypto.randomUUID();
+
 export function isValidAddress(a: string) {
   if (!/^dna1[qpzry9x8gf2tvdw0s3jn54khce6mua7l]{38}$/.test(a)) return false;
   const body = a.slice(4, 36);
@@ -31,6 +35,7 @@ export function isValidAddress(a: string) {
 export function fingerprint(strand: Omit<Strand, "createdAt"> & { createdAt?: string }) {
   const rest: Record<string, unknown> = { ...strand };
   delete rest.createdAt;
+  delete rest.address;
   return sha256(canonicalJson(rest));
 }
 

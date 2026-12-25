@@ -57,7 +57,7 @@ export async function runDrawing(id: string, site: string) {
     }
     const raw = best.raw;
     const out = await applyProvenance(raw, {
-      dnaName: dna.name, artist: dna.artistName, address: dna.address, code: d.code, site, fingerprint: ver.fingerprint,
+      dnaName: dna.name, artist: dna.artistName, address: dna.address?.startsWith("dna1") ? dna.address : ver.strand.address, code: d.code, site, fingerprint: ver.fingerprint,
     });
     const pathname = `drawings/${d.userId}/${d.id}.png`;
     await putPrivate(pathname, out.full, "image/png");

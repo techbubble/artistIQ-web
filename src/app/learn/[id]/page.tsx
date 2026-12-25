@@ -6,6 +6,7 @@ import { requireArtist } from "@/lib/auth/session";
 import { getOwnedDna } from "@/lib/dna/build";
 import { MAX_ARTWORKS, MIN_ARTWORKS } from "@/lib/dna/types";
 import { getDemoArtist } from "@/lib/demo";
+import { isMinted } from "@/lib/dna/identity";
 import { Sigil } from "@/components/sigil";
 import { Copy } from "@/components/copy";
 import { AutoRefresh } from "@/components/auto-refresh";
@@ -56,14 +57,16 @@ export default async function DnaWorkbench({ params }: PageProps<"/learn/[id]">)
       <AutoRefresh active={busy} />
       <Link href="/learn" className="text-[15px] text-muted hover:text-fg">&lsaquo; All DNAs</Link>
 
-      <header className="flex flex-wrap items-center gap-6 border-b border-line pb-8">
-        <Sigil address={dna.address} size={88} />
-        <div className="min-w-0 flex-1 space-y-1">
-          <h1 className="h-page">{dna.name}</h1>
-          <p className="text-lg text-muted">Credited to <span className="text-fg">{dna.artistName}</span></p>
-          <Copy text={dna.address} />
+      <header className="flex flex-col gap-5 border-b border-line pb-8 sm:flex-row sm:items-center sm:gap-6">
+        <div className="flex min-w-0 flex-1 items-center gap-4 sm:gap-6">
+          <Sigil seed={current?.fingerprint} size={80} />
+          <div className="min-w-0 flex-1 space-y-1">
+            <h1 className="h-page">{dna.name}</h1>
+            <p className="text-lg text-muted">Credited to <span className="text-fg">{dna.artistName}</span></p>
+            {isMinted(dna.address) ? <Copy text={dna.address} /> : <p className="text-sm text-muted">Its identity and emblem are generated from what it learns.</p>}
+          </div>
         </div>
-        {current && !busy && <Link href={`/draw?dna=${dna.slug}`} className="btn-accent btn-lg">Draw with this DNA</Link>}
+        {current && !busy && <Link href={`/draw?dna=${dna.slug}`} className="btn-accent btn-lg w-full sm:w-auto">Draw with this DNA</Link>}
       </header>
 
       {busy && <Pipeline status={dna.status} progress={dna.progress} detail={dna.statusDetail} />}

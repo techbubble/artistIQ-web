@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { desc, eq, sql } from "drizzle-orm";
-import { db, dnas, artworks } from "@/db";
+import { db, dnas, artworks, dnaVersions } from "@/db";
 import { requireArtist } from "@/lib/auth/session";
 import { getDemoArtist } from "@/lib/demo";
 import { getDemoDnas } from "@/lib/demo/seed";
@@ -23,23 +23,24 @@ export default async function LearnPage() {
   const user = await requireArtist("/learn");
   const rows = await db.select({
     dna: dnas,
+    fingerprint: dnaVersions.fingerprint,
     works: sql<number>`(select count(*) from ${artworks} where ${artworks.dnaId} = ${dnas.id})`.mapWith(Number),
-  }).from(dnas).where(eq(dnas.ownerId, user.id)).orderBy(desc(dnas.updatedAt));
+  }).from(dnas).leftJoin(dnaVersions, eq(dnaVersions.id, dnas.currentVersionId)).where(eq(dnas.ownerId, user.id)).orderBy(desc(dnas.updatedAt));
   const demos = (await getDemoDnas()).flatMap((dna) => { const artist = getDemoArtist(dna.demoArtist!); return artist ? [{ dna, artist }] : []; });
 
   return (
     <div className="space-y-16">
       <PageHeader title="Learn" description="Teach it your style. Upload 6 to 40 of your works; it studies each one and writes a DNA you can finesse, keep private or make public, and draw with." />
 
-      <section className={rows.length ? "grid gap-8 lg:grid-cols-[1fr_1.2fr]" : "max-w-xl"}>
+      <section className={rows.length ? "grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1.2fr]" : "max-w-xl"}>
         <NewDnaForm />
         {rows.length > 0 && <div className="space-y-4">
           <h2 className="h-section">Your DNAs</h2>
           {rows.length ? (
             <div className="space-y-3">
-              {rows.map(({ dna, works }) => (
+              {rows.map(({ dna, works, fingerprint }) => (
                 <Link key={dna.id} href={`/learn/${dna.id}`} className="card flex items-center gap-4 p-4 transition hover:border-fg/30">
-                  <Sigil address={dna.address} size={52} />
+                  <Sigil seed={fingerprint} size={52} />
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-serif text-2xl leading-tight">{dna.name}</p>
                     <p className="truncate text-[15px] text-muted">{works} works · {dna.visibility === "public" ? "Public" : "Private"}</p>
@@ -71,7 +72,7 @@ export default async function LearnPage() {
                   ))}
                 </div>
                 <div className="flex items-center gap-3 p-5">
-                  <Sigil address={dna.address} size={40} />
+                  <Sigil seed={dna.fingerprint} size={40} />
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-serif text-2xl leading-tight">{artist.name}</p>
                     <p className="text-[15px] text-muted">{artist.movement}</p>

@@ -51,7 +51,7 @@ export default async function DrawingPage({ params }: PageProps<"/draw/[id]">) {
         </div>
         <aside className="space-y-8">
           <div className="flex items-center gap-4">
-            <Sigil address={n.address} size={64} />
+            <Sigil seed={row.fp} size={64} />
             <div className="min-w-0">
               <p className="font-serif text-3xl leading-tight">{n.name}</p>
               {n.artistName !== n.name && <p className="text-[15px] text-muted">by {n.artistName}</p>}

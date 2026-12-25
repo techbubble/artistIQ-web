@@ -117,14 +117,14 @@ export async function dHash(buf: Buffer) {
   return BigInt("0b" + bits).toString(16).padStart(16, "0");
 }
 
-async function creditBand(width: number, o: { dnaName: string; artist: string; address: string; code: string; site: string }) {
+async function creditBand(width: number, o: { dnaName: string; artist: string; address: string; code: string; site: string; fingerprint: string }) {
   const H = Math.round(width * BAND_RATIO);
   const u = H / 92;
   const res = new ImageResponse(
     (
       <div style={{ width, height: H, display: "flex", alignItems: "center", background: "#121110", color: "#ece6da", padding: `0 ${20 * u}px`, gap: 16 * u }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={sigilDataUri(o.address, Math.round(64 * u))} width={Math.round(64 * u)} height={Math.round(64 * u)} alt="" />
+        <img src={sigilDataUri(o.fingerprint, Math.round(64 * u))} width={Math.round(64 * u)} height={Math.round(64 * u)} alt="" />
         <div style={{ display: "flex", flexDirection: "column", flexGrow: 1, gap: 6 * u }}>
           <div style={{ display: "flex", fontSize: 22 * u, fontWeight: 700 }}>
             {`${o.dnaName}  -  style DNA of ${o.artist}`}

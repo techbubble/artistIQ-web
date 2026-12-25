@@ -10,7 +10,7 @@ export function VerifyForm() {
   return (
     <div className="space-y-6">
       <form action={action} className="card flex flex-wrap items-center gap-4 p-6">
-        <input type="file" name="image" accept="image/*" required className="flex-1 text-[15px] text-muted file:mr-4 file:h-11 file:rounded-full file:border file:border-line file:bg-surface-2 file:px-5 file:text-[15px] file:font-medium file:text-fg" />
+        <input type="file" name="image" accept="image/*" required className="w-full min-w-0 flex-1 text-[15px] text-muted file:mr-4 file:h-11 file:rounded-full file:border file:border-line file:bg-surface-2 file:px-5 file:text-[15px] file:font-medium file:text-fg" />
         <Submit className="btn-primary btn-lg" pending="Checking...">Verify image</Submit>
       </form>
       {state.error && <p className="text-sm text-bad">{state.error}</p>}

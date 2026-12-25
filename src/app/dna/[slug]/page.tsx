@@ -4,6 +4,7 @@ import { and, desc, eq } from "drizzle-orm";
 import { db, dnas, dnaVersions, drawings, artworks } from "@/db";
 import { Findings } from "@/components/findings";
 import { getDemoArtist } from "@/lib/demo";
+import { isMinted } from "@/lib/dna/identity";
 import { Sigil } from "@/components/sigil";
 import { Copy } from "@/components/copy";
 import { StrandView } from "@/components/strand-view";
@@ -20,14 +21,16 @@ export default async function PublicDna({ params }: PageProps<"/dna/[slug]">) {
   ]);
   return (
     <div className="space-y-12">
-      <section className="flex flex-wrap items-center gap-6 border-b border-line pb-8">
-        <Sigil address={dna.address} size={96} />
-        <div className="min-w-0 flex-1 space-y-1">
-          <h1 className="h-page">{dna.name}</h1>
-          {dna.artistName !== dna.name && <p className="text-lg text-muted">by <span className="text-fg">{dna.artistName}</span></p>}
-          <Copy text={dna.address} />
+      <section className="flex flex-col gap-5 border-b border-line pb-8 sm:flex-row sm:items-center sm:gap-6">
+        <div className="flex min-w-0 flex-1 items-center gap-4 sm:gap-6">
+          <Sigil seed={v.fingerprint} size={80} />
+          <div className="min-w-0 flex-1 space-y-1">
+            <h1 className="h-page">{dna.name}</h1>
+            {dna.artistName !== dna.name && <p className="text-lg text-muted">by <span className="text-fg">{dna.artistName}</span></p>}
+            {isMinted(dna.address) && <Copy text={dna.address} />}
+          </div>
         </div>
-        <Link href={`/draw?dna=${dna.slug}`} className="btn-accent btn-lg">Draw with this DNA</Link>
+        <Link href={`/draw?dna=${dna.slug}`} className="btn-accent btn-lg w-full sm:w-auto">Draw with this DNA</Link>
       </section>
       {demo && (
         <p className="text-lg text-muted">Demo DNA learned from {works.length} public-domain works by {demo.name} ({demo.lifespan}) on Wikimedia Commons.</p>

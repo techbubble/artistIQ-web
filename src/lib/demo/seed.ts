@@ -1,8 +1,8 @@
 import "server-only";
 import { and, eq } from "drizzle-orm";
-import { db, users, dnas, artworks } from "@/db";
+import { db, users, dnas, artworks, dnaVersions } from "@/db";
 import { buildDna } from "@/lib/dna/build";
-import { makeAddress } from "@/lib/dna/identity";
+import { pendingAddress } from "@/lib/dna/identity";
 import { mapLimit, randomHex, slugify } from "@/lib/util";
 import { DEMO_ARTISTS } from "./index";
 
@@ -21,7 +21,7 @@ export async function seedDemoDnas(log: (s: string) => void = console.log) {
       const [taken] = await db.select({ id: dnas.id }).from(dnas).where(eq(dnas.slug, slug));
       if (taken) slug = `${slug}-${randomHex(2)}`;
       [dna] = await db.insert(dnas).values({
-        ownerId: owner.id, name: a.name, slug, address: makeAddress(`demo:${a.slug}:${randomHex(16)}`),
+        ownerId: owner.id, name: a.name, slug, address: pendingAddress(),
         artistName: a.name, demoArtist: a.slug, visibility: "public", status: "building",
       }).returning();
       await db.insert(artworks).values(a.works.map((w) => ({
@@ -41,8 +41,10 @@ export async function seedDemoDnas(log: (s: string) => void = console.log) {
 export async function getDemoDnas() {
   const ownerId = await getDemoOwnerId();
   if (!ownerId) return [];
-  const rows = await db.select().from(dnas).where(and(eq(dnas.ownerId, ownerId), eq(dnas.visibility, "public")));
-  return rows.filter((d) => d.status === "ready" && d.currentVersionId);
+  const rows = await db.select({ dna: dnas, fingerprint: dnaVersions.fingerprint }).from(dnas)
+    .innerJoin(dnaVersions, eq(dnaVersions.id, dnas.currentVersionId))
+    .where(and(eq(dnas.ownerId, ownerId), eq(dnas.visibility, "public")));
+  return rows.filter((r) => r.dna.status === "ready").map((r) => ({ ...r.dna, fingerprint: r.fingerprint }));
 }
 
 export async function getDemoOwnerId() {

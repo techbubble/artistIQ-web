@@ -21,7 +21,7 @@ export async function createDrawing(_: DrawState, form: FormData): Promise<DrawS
   if (!(ASPECTS as readonly string[]).includes(aspect)) return { error: "Unsupported aspect ratio." };
   const slug = slugify(dnaName);
   const [dna] = await db.select().from(dnas).where(and(
-    or(eq(dnas.slug, slug), eq(dnas.address, dnaName)),
+    eq(dnas.slug, slug),
     or(eq(dnas.visibility, "public"), eq(dnas.ownerId, user.id)),
   ));
   if (!dna) return { error: "That DNA is not available. Pick one of yours or a public one." };

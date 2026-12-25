@@ -84,6 +84,7 @@ export type Strand = {
   format: typeof DNA_FORMAT;
   name: string;
   artist: string;
+  /** Derived from the first version's fingerprint. */
   address: string;
   version: number;
   parent: string | null;

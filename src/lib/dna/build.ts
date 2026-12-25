@@ -6,7 +6,7 @@ import { loadArtworkBytes } from "@/lib/storage";
 import { mapLimit } from "@/lib/util";
 import { extractFeatures, aggregateGenome, pickExemplars, describeGenome } from "./features";
 import { analyzeArtwork, synthesizePhenotype, refinePhenotype, forModel } from "./analyze";
-import { fingerprint } from "./identity";
+import { fingerprint, makeAddress, isMinted } from "./identity";
 import { DNA_FORMAT, MIN_ARTWORKS, type Strand } from "./types";
 
 async function setStatus(id: string, patch: Partial<Pick<Dna, "status" | "statusDetail" | "progress" | "currentVersionId">>) {
@@ -58,7 +58,7 @@ export async function buildDna(dnaId: string, notes?: string | null) {
 
     const version = await nextVersion(dnaId);
     const strandBody: Omit<Strand, "createdAt"> = {
-      format: DNA_FORMAT, name: dna.name, artist: dna.artistName, address: dna.address, version,
+      format: DNA_FORMAT, name: dna.name, artist: dna.artistName, address: isMinted(dna.address) ? dna.address : "", version,
       parent: prev?.fingerprint ?? null,
       learnedFrom: { count: total, source: dna.demoArtist ? "demo" : "upload", exemplars: exemplarIds },
       genome, phenotype,
@@ -72,7 +72,11 @@ export async function buildDna(dnaId: string, notes?: string | null) {
       strand = { ...strand, phenotype: r.phenotype };
     }
     const fp = fingerprint(strand);
+    // The DNA's identity comes from what was learned: the first strand's fingerprint mints the address.
+    const address = isMinted(dna.address) ? dna.address : makeAddress(fp);
+    strand = { ...strand, address };
     const [row] = await db.insert(dnaVersions).values({ dnaId, version, strand, fingerprint: fp, kind: "learn", instruction: notes ?? null }).returning();
+    if (!isMinted(dna.address)) await db.update(dnas).set({ address }).where(eq(dnas.id, dnaId));
     await setStatus(dnaId, { status: "ready", progress: 100, statusDetail: null, currentVersionId: row.id });
     metric("dna.build", 1, { outcome: "ok" });
     metric("dna.build_ms", Date.now() - t0, { artworks: String(total > 20 ? "20+" : total) });

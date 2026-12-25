@@ -56,6 +56,7 @@ html { font-size: 16px; }
 
 @utility btn { @apply inline-flex h-11 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium whitespace-nowrap transition disabled:cursor-not-allowed disabled:opacity-40; }
 @utility btn-lg { @apply h-14 px-8 text-base; }
+@utility btn-wrap { @apply whitespace-normal; }
 @utility btn-primary { @apply btn bg-fg text-bg hover:opacity-85; }
 @utility btn-accent { @apply btn bg-accent text-white hover:opacity-90; }
 @utility btn-ghost { @apply btn border border-line bg-surface text-fg hover:border-fg/40; }
@@ -64,5 +65,5 @@ html { font-size: 16px; }
 @utility label { @apply mb-2 block text-sm font-medium text-fg; }
 @utility card { @apply rounded-2xl border border-line bg-surface; }
 @utility eyebrow { @apply text-sm font-medium text-muted; }
-@utility h-page { @apply font-serif text-5xl leading-[1.05] tracking-tight sm:text-6xl; }
+@utility h-page { @apply font-serif text-4xl leading-[1.05] tracking-tight sm:text-6xl; }
 @utility h-section { @apply font-serif text-3xl leading-tight sm:text-4xl; }
