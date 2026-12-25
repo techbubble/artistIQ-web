@@ -2,7 +2,16 @@ import "server-only";
 import { generateText } from "ai";
 import { metric } from "@vercel/functions";
 import { MODELS } from "@/lib/ai/models";
+import sharp from "sharp";
 import { forModel } from "@/lib/dna/analyze";
+
+/** Trim the borders of a reference so the model has no signature or margin to copy. */
+async function withoutMargins(buf: Buffer) {
+  const img = sharp(buf);
+  const { width = 0, height = 0 } = await img.metadata();
+  const dx = Math.round(width * 0.08), dy = Math.round(height * 0.08);
+  return img.extract({ left: dx, top: dy, width: width - 2 * dx, height: height - 2 * dy }).jpeg({ quality: 88 }).toBuffer();
+}
 import type { Strand } from "@/lib/dna/types";
 
 /** base: the best draft so far; when given, the model revises it instead of starting over. */
@@ -23,7 +32,7 @@ Signature traits to preserve: ${p.signatureTraits.join("; ")}
 Medium: ${p.medium}. Line: ${p.lineQuality}. Marks: ${p.markMaking}.
 Palette (hex): ${opts.strand.genome.palette.map((c) => c.hex).join(", ")}
 Avoid: ${[...p.boundaries.avoid, ...opts.strand.directives.map((d) => d.text)].join("; ")}
-No text, letters, signatures, frames, borders or watermarks in the image.
+Do not sign the work. No signature, initials, monogram, text, letters, frames, borders or watermarks anywhere, including the corners.
 
 SUBJECT:
 ${opts.interpretation}${opts.feedback ? `
@@ -59,7 +68,7 @@ export async function renderInStyle(opts: RenderOpts) {
           role: "user",
           content: [
             ...(base ? [{ type: "file" as const, data: await forModel(base, 1024), mediaType: "image/jpeg" }] : []),
-            ...(step.refs ? opts.references.map((b) => ({ type: "file" as const, data: b, mediaType: "image/jpeg" })) : []),
+            ...(step.refs ? await Promise.all(opts.references.map(async (b) => ({ type: "file" as const, data: await withoutMargins(b), mediaType: "image/jpeg" }))) : []),
             { type: "text" as const, text },
           ],
         }],

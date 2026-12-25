@@ -8,7 +8,7 @@ import { inArray } from "drizzle-orm";
 import { gate } from "./gate";
 import { renderInStyle, RenderError } from "./generate";
 import { applyProvenance } from "./watermark";
-import { reviewDrawing } from "./review";
+import { releasable, reviewDrawing } from "./review";
 import type { DrawingReview } from "./types";
 
 const MAX_ATTEMPTS = 3;
@@ -53,14 +53,15 @@ export async function runDrawing(id: string, site: string) {
       await db.update(drawings).set({ status: "reviewing" }).where(eq(drawings.id, id));
       const review = { ...(await reviewDrawing({ strand: ver.strand, interpretation, image: candidate, references, aspectRatio: d.aspectRatio })), attempt };
       metric("draw.review", 1, { outcome: review.pass ? "pass" : "reject", attempt: String(attempt) });
-      if (!best || (review.pass && !best.review.pass) || score(review) > score(best.review)) best = { raw: candidate, review };
+      if (!best || (releasable(review) && !releasable(best.review)) || (releasable(review) === releasable(best.review) && score(review) > score(best.review))) best = { raw: candidate, review };
       if (review.pass) break;
     }
-    if (!best || !best.review.pass) {
+    // A weaker style score only triggers revisions; the best clean candidate is always released.
+    if (!best || !releasable(best.review)) {
       await db.update(drawings).set({
         status: "failed", review: best?.review ?? null,
         error: best
-          ? `No attempt met the bar for ${dna.artistName}'s style after ${MAX_ATTEMPTS} tries, so nothing was released.`
+          ? `Every attempt had a visible defect or broke one of ${dna.artistName}'s rules, so nothing was released.`
           : "The image service did not return a picture after several tries. Please try again.",
       }).where(eq(drawings.id, id));
       metric("draw.outcome", 1, { outcome: "rejected_by_review" });

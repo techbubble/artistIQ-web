@@ -5,7 +5,12 @@ import { forModel } from "@/lib/dna/analyze";
 import type { Strand } from "@/lib/dna/types";
 import { reviewSchema } from "./types";
 
-export const PASS = { style: 0.7, prompt: 0.6 };
+export const PASS = { style: 0.6, prompt: 0.6 };
+
+/** Hard gate: anything failing this is never shown. Style score alone never blocks release. */
+export function releasable(r: { cogent: boolean; anomalies: string[]; violations: string[]; promptMatch: number }) {
+  return r.cogent && r.anomalies.length === 0 && r.violations.length === 0 && r.promptMatch >= PASS.prompt;
+}
 
 /** A strict second look at a rendered image before anyone sees it. */
 export async function reviewDrawing(opts: { strand: Strand; interpretation: string; image: Buffer; references: Buffer[]; aspectRatio: string }) {
@@ -18,7 +23,7 @@ The FIRST image is a new candidate. The following images are the artist's real w
 Judge strictly:
 - styleMatch: would a knowledgeable viewer believe the artist made it? Penalize generic "AI art" polish, wrong medium, wrong palette, wrong line quality, or blended styles.
 - promptMatch: does it depict the requested subject, as interpreted for this artist?
-- anomalies: only serious defects (see schema). Small imperfections go in notes.
+- anomalies: only blocking defects that are obvious at thumbnail size (see schema). When in doubt, it is a note.
 - notes: minor imperfections and soft deviations, including anything on the Avoid list. Reflect them in styleMatch; they never block on their own.
 - violations: only breaches of the Never list or the artist's directives.
 The requester chose the format and aspect ratio (${opts.aspectRatio}); never penalize it.
@@ -46,6 +51,6 @@ Requested subject, as interpreted for this artist: ${opts.interpretation}`,
   });
   // Enforce thresholds even if the model is lenient.
   // Pass is recomputed from the parts so a soft "avoid" never blocks and a hard defect always does.
-  const pass = output.styleMatch >= PASS.style && output.promptMatch >= PASS.prompt && output.cogent && output.violations.length === 0 && output.anomalies.length === 0;
+  const pass = releasable(output) && output.styleMatch >= PASS.style;
   return { ...output, pass };
 }
