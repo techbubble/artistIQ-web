@@ -9,5 +9,4 @@ export const MODELS = {
   /** Inspects each rendered image against the DNA before it is released. */
   review: "anthropic/claude-opus-5.6",
   /** Renders new work from the strand + reference artworks. */
-  image: "google/gemini-3-pro-image",
-} as const;
+  image: "google/gemini-3-pro-image",} as const;

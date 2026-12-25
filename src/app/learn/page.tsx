@@ -3,6 +3,7 @@ import { desc, eq, sql } from "drizzle-orm";
 import { db, dnas, artworks, dnaVersions } from "@/db";
 import { requireArtist } from "@/lib/auth/session";
 import { getDemoArtist } from "@/lib/demo";
+import { MAX_ARTWORKS, MIN_ARTWORKS } from "@/lib/dna/types";
 import { getDemoDnas } from "@/lib/demo/seed";
 import { Sigil } from "@/components/sigil";
 import { PageHeader } from "@/components/page-header";
@@ -30,14 +31,13 @@ export default async function LearnPage() {
 
   return (
     <div className="space-y-16">
-      <PageHeader title="Learn" description="Teach it your style. Upload 6 to 40 of your works; it studies each one and writes a DNA you can finesse, keep private or make public, and draw with." />
+      <PageHeader title="Learn" description={`Teach it your style. Upload ${MIN_ARTWORKS} to ${MAX_ARTWORKS} of your works; it studies each one and writes a DNA you can finesse, keep private or make public, and draw with.`} />
 
       <section className={rows.length ? "grid grid-cols-1 gap-8 lg:grid-cols-[1fr_1.2fr]" : "max-w-xl"}>
         <NewDnaForm />
         {rows.length > 0 && <div className="space-y-4">
           <h2 className="h-section">Your DNAs</h2>
-          {rows.length ? (
-            <div className="space-y-3">
+          <div className="space-y-3">
               {rows.map(({ dna, works, fingerprint }) => (
                 <Link key={dna.id} href={`/learn/${dna.id}`} className="card flex items-center gap-4 p-4 transition hover:border-fg/30">
                   <Sigil seed={fingerprint} size={52} />
@@ -49,10 +49,7 @@ export default async function LearnPage() {
                   <span className="text-xl text-muted">&rsaquo;</span>
                 </Link>
               ))}
-            </div>
-          ) : (
-            null
-          )}
+          </div>
         </div>}
       </section>
 

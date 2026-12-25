@@ -10,7 +10,8 @@
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
     "typecheck": "tsc --noEmit",
-    "seed:demo": "tsx --conditions=react-server scripts/seed-demo.mts"
+    "seed:demo": "tsx --conditions=react-server scripts/seed-demo.mts",
+    "seed:demo:relearn": "tsx --conditions=react-server scripts/seed-demo.mts --relearn"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

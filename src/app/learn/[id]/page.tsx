@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { asc, desc, eq } from "drizzle-orm";
 import { db, artworks, dnaVersions } from "@/db";
-import { requireArtist } from "@/lib/auth/session";
+import { getUser, requireArtist } from "@/lib/auth/session";
 import { getOwnedDna } from "@/lib/dna/build";
 import { MAX_ARTWORKS, MIN_ARTWORKS } from "@/lib/dna/types";
 import { getDemoArtist } from "@/lib/demo";
@@ -37,6 +37,13 @@ function Section({ title, description, children, aside }: { title: string; descr
   );
 }
 
+export async function generateMetadata({ params }: PageProps<"/learn/[id]">) {
+  const { id } = await params;
+  const user = await getUser();
+  const dna = user ? await getOwnedDna(id, user.id) : null;
+  return { title: dna ? dna.name : "Learn" };
+}
+
 export default async function DnaWorkbench({ params }: PageProps<"/learn/[id]">) {
   const { id } = await params;
   const user = await requireArtist(`/learn/${id}`);
@@ -62,7 +69,7 @@ export default async function DnaWorkbench({ params }: PageProps<"/learn/[id]">)
           <Sigil seed={current?.fingerprint} size={80} />
           <div className="min-w-0 flex-1 space-y-1">
             <h1 className="h-page">{dna.name}</h1>
-            <p className="text-lg text-muted">Credited to <span className="text-fg">{dna.artistName}</span></p>
+            {dna.artistName !== dna.name && <p className="text-lg text-muted">by <span className="text-fg">{dna.artistName}</span></p>}
             {isMinted(dna.address) ? <Copy text={dna.address} /> : <p className="text-sm text-muted">Its identity and emblem are generated from what it learns.</p>}
           </div>
         </div>

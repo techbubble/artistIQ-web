@@ -26,7 +26,7 @@ export function StrandView({ strand, showPrompt = true }: { strand: Strand; show
         <div className="space-y-3"><h4 className="text-base font-medium">Would never make</h4><Tags items={p.boundaries.never} tone="text-bad border-bad/30" /></div>
         <div className="space-y-3"><h4 className="text-base font-medium">Avoids</h4><Tags items={p.boundaries.avoid} tone="text-warn border-warn/30" /></div>
         <div className="space-y-3"><h4 className="text-base font-medium">Would embrace</h4><Tags items={p.boundaries.affinities} tone="text-ok border-ok/30" /></div>
-        <div className="space-y-3"><h4 className="text-base font-medium">Medium and mark</h4><p className="text-[15px] leading-relaxed text-muted">{p.medium}. {p.markMaking}. {p.lineQuality}.</p></div>
+        <div className="space-y-3"><h4 className="text-base font-medium">Medium and mark</h4><p className="text-[15px] leading-relaxed text-muted">{[p.medium, p.markMaking, p.lineQuality].map((s) => s.trim().replace(/\.+$/, "")).filter(Boolean).join(". ")}.</p></div>
       </div>
       {strand.directives.length > 0 && (
         <div className="space-y-3">

@@ -23,7 +23,7 @@ export default async function DrawingPage({ params }: PageProps<"/draw/[id]">) {
       <AutoRefresh active={pending} interval={2000} />
       <Link href="/draw" className="text-[15px] text-muted hover:text-fg">&lsaquo; Draw</Link>
       <div className="grid gap-10 lg:grid-cols-[1fr_360px]">
-        <div className="card flex min-h-[480px] items-center justify-center overflow-hidden">
+        <div className={`card flex items-center justify-center self-start overflow-hidden ${d.status === "ready" ? "" : "min-h-[480px]"}`}>
           {d.status === "ready" ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={`/api/media/drawing/${d.id}`} alt={d.prompt} className="w-full" />
@@ -36,10 +36,10 @@ export default async function DrawingPage({ params }: PageProps<"/draw/[id]">) {
             </div>
           ) : d.status === "failed" ? (
             <div className="space-y-5 p-10 text-center">
-              <p className="text-lg text-bad">{r ? "Not released" : "Something went wrong while drawing."}</p>
+              <p className="text-lg font-medium text-bad">{r ? "Not released" : "Not drawn"}</p>
               <p className="text-[15px] text-muted">{d.error}</p>
               {r && (r.anomalies.length > 0 || r.violations.length > 0) && <p className="text-[15px] text-muted">Last attempt: {[...r.violations, ...r.anomalies].slice(0, 4).join("; ")}</p>}
-              <Link href={`/draw?dna=${n.slug}`} className="btn-primary">Try again</Link>
+              <Link href={`/draw?dna=${n.slug}`} className="btn-primary btn-lg">Try again</Link>
             </div>
           ) : (
             <div className="space-y-4 p-10 text-center">
@@ -71,7 +71,7 @@ export default async function DrawingPage({ params }: PageProps<"/draw/[id]">) {
                 <dt className="label">Quality check</dt>
                 <dd className="space-y-1">
                   <p>Style match <span className="font-medium">{Math.round(r.styleMatch * 100)}%</span> · Matches request <span className="font-medium">{Math.round(r.promptMatch * 100)}%</span></p>
-                  <p className="text-muted">{r.anomalies.length ? `Minor notes: ${r.anomalies.join("; ")}` : "No defects found"}{r.attempt > 1 ? ` · passed on attempt ${r.attempt}` : ""}</p>
+                  <p className="text-muted">{r.notes?.length ? `Minor notes: ${r.notes.join("; ")}` : "No defects found"}{r.attempt > 1 ? ` · passed on attempt ${r.attempt}` : ""}</p>
                 </dd>
               </div>
             )}

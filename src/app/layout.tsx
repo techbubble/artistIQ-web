@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Fraunces, Geist, Geist_Mono } from "next/font/google";
 import { cookies } from "next/headers";
 import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/header";
@@ -7,18 +7,18 @@ import "./globals.css";
 
 const sans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
-const serif = Instrument_Serif({ variable: "--font-instrument-serif", subsets: ["latin"], weight: "400", style: ["normal", "italic"] });
+const serif = Fraunces({ variable: "--font-fraunces", subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"] });
 
 const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://artist-iq.vercel.app";
 const description = "Teach an AI your style as a DNA, private or public. New drawings made with it stay within what the artist would make, and always credit them.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "artistIQ - Your style is sacred", template: "%s | artistIQ" },
+  title: { default: "artistIQ - Discover your art DNA", template: "%s | artistIQ" },
   description,
   applicationName: "artistIQ",
-  openGraph: { type: "website", siteName: "artistIQ", title: "artistIQ - Your style is sacred", description, url: "/" },
-  twitter: { card: "summary_large_image", title: "artistIQ - Your style is sacred", description },
+  openGraph: { type: "website", siteName: "artistIQ", title: "artistIQ - Discover your art DNA", description, url: "/" },
+  twitter: { card: "summary_large_image", title: "artistIQ - Discover your art DNA", description },
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
@@ -29,7 +29,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <Header theme={theme} />
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-8 sm:px-8 sm:pt-10">{children}</main>
         <footer className="border-t border-line py-8 text-center text-sm text-muted">
-          An artist&apos;s style is sacred.
+          Discover your art DNA.
         </footer>
         <Analytics />
       </body>

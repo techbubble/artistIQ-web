@@ -13,7 +13,7 @@ export function VerifyForm() {
         <input type="file" name="image" accept="image/*" required className="w-full min-w-0 flex-1 text-[15px] text-muted file:mr-4 file:h-11 file:rounded-full file:border file:border-line file:bg-surface-2 file:px-5 file:text-[15px] file:font-medium file:text-fg" />
         <Submit className="btn-primary btn-lg" pending="Checking...">Verify image</Submit>
       </form>
-      {state.error && <p className="text-sm text-bad">{state.error}</p>}
+      {state.error && <p className="text-[15px] text-bad">{state.error}</p>}
       {r && (r.found ? (
         <div className="card space-y-3 border-ok/40 p-6">
           <p className="text-lg font-medium text-ok">Credited work found{r.method === "watermark" ? " · invisible watermark" : ` · visual match (distance ${r.distance})`}</p>

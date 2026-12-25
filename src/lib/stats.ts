@@ -10,17 +10,18 @@ export type SiteStats = {
   top: { name: string; slug: string; artistName: string; drawings: number }[];
 };
 
-/** Public, aggregate-only numbers for the home page. Demo-account DNAs are excluded from creation counts. */
+/** Public, aggregate-only numbers for the home page. Totals include the demo artists; weekly deltas count only real artists. */
 export const getSiteStats = unstable_cache(async (): Promise<SiteStats> => {
   const [r] = (await db.execute(sql`
     with demo as (select id from users where email = ${DEMO_OWNER_EMAIL}),
     real_dnas as (select * from dnas where owner_id not in (select id from demo))
     select
-      (select count(*) from real_dnas where current_version_id is not null)::int as dnas,
+      (select count(*) from dnas where current_version_id is not null)::int as dnas,
       (select count(*) from real_dnas where current_version_id is not null and created_at > now() - interval '7 days')::int as "dnasWeek",
-      (select count(*) from real_dnas where visibility = 'public' and current_version_id is not null)::int as "publicDnas",
-      (select count(distinct owner_id) from real_dnas where current_version_id is not null)::int as artists,
-      (select count(*) from artworks where source = 'upload')::int as artworks,
+      (select count(*) from dnas where visibility = 'public' and current_version_id is not null)::int as "publicDnas",
+      ((select count(distinct owner_id) from real_dnas where current_version_id is not null)
+        + (select count(*) from dnas where owner_id in (select id from demo) and current_version_id is not null))::int as artists,
+      (select count(*) from artworks where analysis is not null)::int as artworks,
       (select count(*) from drawings where status = 'ready')::int as drawings,
       (select count(*) from drawings where status = 'ready' and created_at > now() - interval '7 days')::int as "drawingsWeek",
       (select count(*) from drawings where status = 'refused')::int as declined,

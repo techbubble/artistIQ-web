@@ -127,7 +127,7 @@ async function creditBand(width: number, o: { dnaName: string; artist: string; a
         <img src={sigilDataUri(o.fingerprint, Math.round(64 * u))} width={Math.round(64 * u)} height={Math.round(64 * u)} alt="" />
         <div style={{ display: "flex", flexDirection: "column", flexGrow: 1, gap: 6 * u }}>
           <div style={{ display: "flex", fontSize: 22 * u, fontWeight: 700 }}>
-            {`${o.dnaName}  -  style DNA of ${o.artist}`}
+            {o.dnaName === o.artist ? `Style DNA of ${o.artist}` : `${o.dnaName}  -  style DNA of ${o.artist}`}
           </div>
           <div style={{ display: "flex", fontSize: 15 * u, color: "#a39b8c" }}>
             {`${o.address}  |  verify ${o.code} at ${o.site}/verify`}

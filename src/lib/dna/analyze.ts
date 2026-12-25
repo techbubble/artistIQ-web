@@ -4,7 +4,7 @@ import sharp from "sharp";
 import { MODELS } from "@/lib/ai/models";
 import { artworkAnalysisSchema, phenotypeSchema, type ArtworkAnalysis, type Phenotype, type Strand } from "./types";
 
-const SACRED = `An artist's style is sacred to them. Be precise, observant and faithful; never flatter, never generalize toward a generic "artistic" look, and never mix in other artists' styles.`;
+const SACRED = `An artist's style is sacred to them. Be precise, observant and faithful; never flatter, never generalize toward a generic "artistic" look, and never mix in other artists' styles. Write in American English (color, center, gray, harbor, traveler).`;
 
 /** Downscale for the model: keeps tokens and latency bounded. */
 export async function forModel(buf: Buffer, max = 1024) {

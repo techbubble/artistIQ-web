@@ -13,8 +13,9 @@ export const reviewSchema = z.object({
   styleMatch: z.number().min(0).max(1).describe("How faithfully the image follows the DNA: medium, mark-making, palette, line, composition, signature traits. 1 = indistinguishable from the artist's hand"),
   promptMatch: z.number().min(0).max(1).describe("How well the image depicts the requested subject as interpreted"),
   cogent: z.boolean().describe("The image reads as one coherent, finished artwork"),
-  anomalies: z.array(z.string()).describe("Concrete defects: malformed anatomy, extra or fused limbs/fingers, warped faces, impossible structures, garbled letters or fake signatures, watermarks, frames or borders, collage seams, duplicated objects, smeared or glitched regions, mixed styles. Empty if none"),
-  violations: z.array(z.string()).describe("Anything that breaks the DNA's 'never' or 'avoid' boundaries or the artist's directives"),
+  anomalies: z.array(z.string()).describe("Serious defects a viewer would notice at once and that would embarrass the artist: malformed anatomy, extra or fused limbs/fingers, warped faces, impossible structures, garbled letters or fake signatures, watermarks, frames or borders, collage seams, duplicated objects, smeared or glitched regions, a near-copy of an existing artwork. Empty if none"),
+  notes: z.array(z.string()).describe("Minor, forgivable imperfections and soft stylistic deviations (including anything on the 'avoid' list). They lower styleMatch but do not block release. Empty if none"),
+  violations: z.array(z.string()).describe("Only breaches of the DNA's 'never' list or the artist's directives. 'Avoid' items are NOT violations"),
   pass: z.boolean(),
   fixes: z.string().describe("If not passing: specific instructions for the next attempt. Empty if passing"),
 });

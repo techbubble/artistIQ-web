@@ -10,7 +10,7 @@ export default async function Home() {
     <div className="space-y-12">
       <section className="space-y-7 pt-4">
         <h1 className="font-serif text-6xl leading-[1.02] tracking-tight sm:text-7xl">
-          Your style is <span className="italic text-accent">sacred</span>.
+          Discover your <span className="italic text-accent">art DNA</span>.
         </h1>
         <p className="text-xl leading-relaxed text-muted">
           artistIQ learns an artist&apos;s hand from their work and distills it into a named DNA that can be private or public. New drawings made from it stay within what the artist would make.
@@ -36,7 +36,7 @@ export default async function Home() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-2">
             <h2 className="h-section">Demo</h2>
-            <p className="text-lg text-muted">Six artists, already learned from their public-domain works. Pick one to draw with it now.</p>
+            <p className="text-lg text-muted">{DEMO_ARTISTS.length} artists, already learned from their public-domain works. Pick one to draw with it now.</p>
           </div>
         </div>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">

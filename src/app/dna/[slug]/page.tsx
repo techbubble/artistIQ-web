@@ -9,6 +9,13 @@ import { Sigil } from "@/components/sigil";
 import { Copy } from "@/components/copy";
 import { StrandView } from "@/components/strand-view";
 
+export async function generateMetadata({ params }: PageProps<"/dna/[slug]">) {
+  const { slug } = await params;
+  const [dna] = await db.select({ name: dnas.name, artistName: dnas.artistName }).from(dnas).where(and(eq(dnas.slug, slug), eq(dnas.visibility, "public")));
+  if (!dna) return { title: "Not found" };
+  return { title: dna.name, description: dna.artistName !== dna.name ? `${dna.name}, a style DNA by ${dna.artistName}` : `The style DNA of ${dna.name}` };
+}
+
 export default async function PublicDna({ params }: PageProps<"/dna/[slug]">) {
   const { slug } = await params;
   const [dna] = await db.select().from(dnas).where(and(eq(dnas.slug, slug), eq(dnas.visibility, "public")));

@@ -6,14 +6,16 @@ import { loadArtworkBytes, putPrivate } from "@/lib/storage";
 import { forModel } from "@/lib/dna/analyze";
 import { inArray } from "drizzle-orm";
 import { gate } from "./gate";
-import { renderInStyle } from "./generate";
+import { renderInStyle, RenderError } from "./generate";
 import { applyProvenance } from "./watermark";
 import { reviewDrawing } from "./review";
 import type { DrawingReview } from "./types";
 
 const MAX_ATTEMPTS = 3;
-const score = (r: { styleMatch: number; promptMatch: number; anomalies: string[]; violations: string[] }) =>
-  Math.min(r.styleMatch, r.promptMatch) - 0.1 * r.anomalies.length - 0.3 * r.violations.length;
+const score = (r: DrawingReview) =>
+  Math.min(r.styleMatch, r.promptMatch) - 0.15 * r.anomalies.length - 0.3 * r.violations.length - 0.02 * (r.notes?.length ?? 0);
+const fixesFor = (r: DrawingReview) =>
+  [r.fixes, ...r.anomalies.map((a) => "Defect: " + a), ...r.violations.map((v) => "Violation: " + v), ...(r.notes ?? []).map((n) => "Improve: " + n)].filter(Boolean).join("\n");
 
 export async function runDrawing(id: string, site: string) {
   const t0 = Date.now();
@@ -24,7 +26,7 @@ export async function runDrawing(id: string, site: string) {
       db.select().from(dnas).where(eq(dnas.id, d.dnaId)),
       db.select().from(dnaVersions).where(eq(dnaVersions.id, d.dnaVersionId)),
     ]);
-    const verdict = await gate(ver.strand, d.prompt);
+    const verdict = await gate(ver.strand, d.prompt, d.aspectRatio);
     if (verdict.verdict === "refuse") {
       await db.update(drawings).set({ status: "refused", verdict }).where(eq(drawings.id, id));
       metric("draw.outcome", 1, { outcome: "refused" });
@@ -36,21 +38,30 @@ export async function runDrawing(id: string, site: string) {
     const references = await Promise.all(refs.map(async (a) => forModel(await loadArtworkBytes(a), 768)));
     const interpretation = verdict.interpretation || d.prompt;
     let best: { raw: Buffer; review: DrawingReview } | null = null;
-    let feedback: string | undefined;
     for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
       await db.update(drawings).set({ status: "generating", attempts: attempt }).where(eq(drawings.id, id));
-      const candidate = await renderInStyle({ strand: ver.strand, interpretation, aspectRatio: d.aspectRatio, references, feedback });
+      let candidate: Buffer;
+      try {
+        // After the first attempt, revise the best draft so far rather than starting over.
+        candidate = await renderInStyle({ strand: ver.strand, interpretation, aspectRatio: d.aspectRatio, references, base: best?.raw, feedback: best ? fixesFor(best.review) : undefined });
+      } catch (e) {
+        // An empty render costs this attempt only; earlier candidates and later attempts still count.
+        if (!(e instanceof RenderError)) throw e;
+        console.warn("runDrawing: attempt produced no image", attempt, e.problems);
+        continue;
+      }
       await db.update(drawings).set({ status: "reviewing" }).where(eq(drawings.id, id));
-      const review = { ...(await reviewDrawing({ strand: ver.strand, interpretation, image: candidate, references })), attempt };
+      const review = { ...(await reviewDrawing({ strand: ver.strand, interpretation, image: candidate, references, aspectRatio: d.aspectRatio })), attempt };
       metric("draw.review", 1, { outcome: review.pass ? "pass" : "reject", attempt: String(attempt) });
       if (!best || (review.pass && !best.review.pass) || score(review) > score(best.review)) best = { raw: candidate, review };
       if (review.pass) break;
-      feedback = [review.fixes, ...review.anomalies.map((a) => "Defect: " + a), ...review.violations.map((v) => "Violation: " + v)].filter(Boolean).join("\n");
     }
     if (!best || !best.review.pass) {
       await db.update(drawings).set({
         status: "failed", review: best?.review ?? null,
-        error: `No attempt met the bar for ${dna.artistName}'s style after ${MAX_ATTEMPTS} tries, so nothing was released.`,
+        error: best
+          ? `No attempt met the bar for ${dna.artistName}'s style after ${MAX_ATTEMPTS} tries, so nothing was released.`
+          : "The image service did not return a picture after several tries. Please try again.",
       }).where(eq(drawings.id, id));
       metric("draw.outcome", 1, { outcome: "rejected_by_review" });
       return;
@@ -69,6 +80,6 @@ export async function runDrawing(id: string, site: string) {
   } catch (e) {
     console.error("runDrawing failed", e);
     metric("draw.outcome", 1, { outcome: "error" });
-    await db.update(drawings).set({ status: "failed", error: e instanceof Error ? e.message.slice(0, 300) : "failed" }).where(eq(drawings.id, id));
+    await db.update(drawings).set({ status: "failed", error: "Something interrupted this drawing. Please try again." }).where(eq(drawings.id, id));
   }
 }

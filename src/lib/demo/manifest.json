@@ -653,6 +653,660 @@
           "height": 1280
         }
       ]
+    },
+    {
+      "slug": "klimt",
+      "name": "Gustav Klimt",
+      "lifespan": "1862-1918",
+      "movement": "Vienna Secession",
+      "blurb": "Golden-phase portraits and square-format landscapes that combine naturalistic faces and figures with flat ornamental fields of gold leaf, mosaic-like patterns, and dense dappled foliage.",
+      "works": [
+        {
+          "file": "/demo/klimt/01.jpg",
+          "title": "The Kiss",
+          "year": "1907-1908",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Kiss_-_Gustav_Klimt_-_Google_Cultural_Institute.jpg",
+          "credit": "Gustav Klimt; Osterreichische Galerie Belvedere, Vienna, via Google Art Project / Wikimedia Commons",
+          "width": 1276,
+          "height": 1280
+        },
+        {
+          "file": "/demo/klimt/02.jpg",
+          "title": "Portrait of Adele Bloch-Bauer I",
+          "year": "1907",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Gustav_Klimt_-_Portr%C3%A4t_der_Adele_Bloch-Bauer_I_(1907).jpg",
+          "credit": "Gustav Klimt; Neue Galerie New York, via Wikimedia Commons",
+          "width": 1280,
+          "height": 1280
+        },
+        {
+          "file": "/demo/klimt/03.jpg",
+          "title": "Rosebushes under the Trees",
+          "year": "c. 1905",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Gustav_Klimt_-_Rosebushes_under_the_Trees_-_Google_Art_Project.jpg",
+          "credit": "Gustav Klimt; Musee d'Orsay, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 1280
+        },
+        {
+          "file": "/demo/klimt/04.jpg",
+          "title": "Danae",
+          "year": "1907-1908",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Klimt_-_Danae_-_1907-08.jpeg",
+          "credit": "Gustav Klimt; Private collection, via Wikimedia Commons",
+          "width": 1280,
+          "height": 1189
+        },
+        {
+          "file": "/demo/klimt/05.jpg",
+          "title": "Hope II",
+          "year": "1907-1908",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Gustav_Klimt_-_Hope,_II_-_Google_Art_Project.jpg",
+          "credit": "Gustav Klimt; Museum of Modern Art, New York, via Google Art Project / Wikimedia Commons",
+          "width": 1262,
+          "height": 1280
+        },
+        {
+          "file": "/demo/klimt/06.jpg",
+          "title": "The Three Ages of Woman",
+          "year": "1905",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Klimt_-_The_Three_Ages_of_Woman_(1905)_Google_Art_Project.jpg",
+          "credit": "Gustav Klimt; Galleria Nazionale d'Arte Moderna, Rome, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 1273
+        },
+        {
+          "file": "/demo/klimt/07.jpg",
+          "title": "Beech Grove I",
+          "year": "1902",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Gustav_Klimt_-_Beech_Grove_I_-_Google_Art_Project.jpg",
+          "credit": "Gustav Klimt; Galerie Neue Meister, Dresden, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 1270
+        },
+        {
+          "file": "/demo/klimt/08.jpg",
+          "title": "Approaching Thunderstorm (The Large Poplar II)",
+          "year": "1903",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Gustav_Klimt_-_Approaching_Thunderstorm_(The_Large_Poplar_II)_-_Google_Art_Project.jpg",
+          "credit": "Gustav Klimt; Leopold Museum, Vienna, via Google Art Project / Wikimedia Commons",
+          "width": 1277,
+          "height": 1280
+        },
+        {
+          "file": "/demo/klimt/09.jpg",
+          "title": "Attersee",
+          "year": "1900",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Gustav_Klimt_-_Attersee_-_Google_Art_Project.jpg",
+          "credit": "Gustav Klimt; Leopold Museum, Vienna, via Google Art Project / Wikimedia Commons",
+          "width": 1277,
+          "height": 1280
+        },
+        {
+          "file": "/demo/klimt/10.jpg",
+          "title": "Farm Garden with Sunflowers",
+          "year": "1907",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Gustav_Klimt,_1907,_Farm_Garden_with_Sunflowers,_%C3%96sterreichische_Galerie_Belvedere.jpg",
+          "credit": "Gustav Klimt; Osterreichische Galerie Belvedere, Vienna, via Wikimedia Commons",
+          "width": 1263,
+          "height": 1280
+        }
+      ]
+    },
+    {
+      "slug": "monet",
+      "name": "Claude Monet",
+      "lifespan": "1840-1926",
+      "movement": "Impressionism",
+      "blurb": "Impressionist landscapes and series paintings built from broken, visible brushstrokes that record shifting light and atmosphere on water lilies, haystacks, cathedral facades, and river scenes.",
+      "works": [
+        {
+          "file": "/demo/monet/01.jpg",
+          "title": "Blue Water Lilies",
+          "year": "1916-1919",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Blue_Water_Lilies_-_Google_Art_Project.jpg",
+          "credit": "Claude Monet; Musee d'Orsay, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 1274
+        },
+        {
+          "file": "/demo/monet/02.jpg",
+          "title": "The Japanese Footbridge and the Water Lily Pool, Giverny",
+          "year": "1899",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet,_French_-_The_Japanese_Footbridge_and_the_Water_Lily_Pool,_Giverny_-_Google_Art_Project.jpg",
+          "credit": "Claude Monet; Philadelphia Museum of Art, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 1218
+        },
+        {
+          "file": "/demo/monet/03.jpg",
+          "title": "The Water Lily Pond (Le Bassin des Nympheas)",
+          "year": "1904",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Le_Bassin_des_Nympheas_-_Google_Art_Project.jpg",
+          "credit": "Claude Monet; Denver Art Museum, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 1219
+        },
+        {
+          "file": "/demo/monet/04.jpg",
+          "title": "Haystacks, End of Summer",
+          "year": "1891",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Haystacks,_end_of_Summer_-_Google_Art_Project.jpg",
+          "credit": "Claude Monet; Musee d'Orsay, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 753
+        },
+        {
+          "file": "/demo/monet/05.jpg",
+          "title": "Haystacks, Snow Effect",
+          "year": "1891",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Haystacks-_Snow_Effect_-_Google_Art_Project.jpg",
+          "credit": "Claude Monet; Scottish National Gallery, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 904
+        },
+        {
+          "file": "/demo/monet/06.jpg",
+          "title": "Rouen Cathedral Facade and Tour d'Albane (Morning Effect)",
+          "year": "1894",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Rouen_Cathedral_Fa%C3%A7ade_and_Tour_d%27Albane_(Morning_Effect)_-_Google_Art_Project.jpg",
+          "credit": "Claude Monet; Museum of Fine Arts, Boston, via Google Art Project / Wikimedia Commons",
+          "width": 880,
+          "height": 1280
+        },
+        {
+          "file": "/demo/monet/07.jpg",
+          "title": "Rouen Cathedral, West Facade, Sunlight",
+          "year": "1894",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Rouen_Cathedral,_West_Fa%C3%A7ade,_Sunlight_-_Google_Art_Project.jpg",
+          "credit": "Claude Monet; National Gallery of Art, Washington, via Google Art Project / Wikimedia Commons",
+          "width": 832,
+          "height": 1280
+        },
+        {
+          "file": "/demo/monet/08.jpg",
+          "title": "The Basin at Argenteuil",
+          "year": "c. 1872",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Bassin_d%27Argenteuil_-_Google_Art_Project.jpg",
+          "credit": "Claude Monet; Musee d'Orsay, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 941
+        },
+        {
+          "file": "/demo/monet/09.jpg",
+          "title": "Regattas at Argenteuil",
+          "year": "1872",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Regattas_at_Argenteuil_-_Google_Art_Project.jpg",
+          "credit": "Claude Monet; Musee d'Orsay, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 825
+        },
+        {
+          "file": "/demo/monet/10.jpg",
+          "title": "Poplars on the Epte",
+          "year": "1891",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Poplars_on_the_Epte_-_Google_Art_Project.jpg",
+          "credit": "Claude Monet, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 1280
+        }
+      ]
+    },
+    {
+      "slug": "seurat",
+      "name": "Georges Seurat",
+      "lifespan": "1859-1891",
+      "movement": "Pointillism",
+      "blurb": "Neo-Impressionist paintings composed of small, separate dots of pure color that blend optically, with carefully ordered geometry, calm harbor views, and stylized figures.",
+      "works": [
+        {
+          "file": "/demo/seurat/01.jpg",
+          "title": "A Sunday on La Grande Jatte",
+          "year": "1884-1886",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_A_Sunday_on_La_Grande_Jatte_--_1884_-_Google_Art_Project.jpg",
+          "credit": "Georges Seurat; Art Institute of Chicago, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 852
+        },
+        {
+          "file": "/demo/seurat/02.jpg",
+          "title": "The Circus",
+          "year": "1891",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_The_Circus_-_Google_Art_Project.jpg",
+          "credit": "Georges Seurat; Musee d'Orsay, via Google Art Project / Wikimedia Commons",
+          "width": 1033,
+          "height": 1280
+        },
+        {
+          "file": "/demo/seurat/03.jpg",
+          "title": "Le Chahut",
+          "year": "1889-1890",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_Le_Chahut_-_Google_Art_Project.jpg",
+          "credit": "Georges Seurat; Kroller-Muller Museum, Otterlo, via Google Art Project / Wikimedia Commons",
+          "width": 1054,
+          "height": 1280
+        },
+        {
+          "file": "/demo/seurat/04.jpg",
+          "title": "Gray Weather, Grande Jatte",
+          "year": "1888",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Gray_Weather,_Grand_Jatte_(1888)_-_Georges_Seurat_(Metropolitan_Museum_of_Art).jpg",
+          "credit": "Georges Seurat; Metropolitan Museum of Art, via Wikimedia Commons",
+          "width": 1280,
+          "height": 1052
+        },
+        {
+          "file": "/demo/seurat/05.jpg",
+          "title": "The Channel at Gravelines, Evening",
+          "year": "1890",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Georges-Pierre_Seurat_-_The_Channel_at_Gravelines,_Evening_-_Google_Art_Project.jpg",
+          "credit": "Georges Seurat; Museum of Modern Art, New York, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 1034
+        },
+        {
+          "file": "/demo/seurat/06.jpg",
+          "title": "The Channel of Gravelines, Petit Fort Philippe",
+          "year": "1890",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Seurat,_Georges_-_The_Channel_of_Gravelines,_Petit_Fort_Philippe_-_Google_Art_Project.jpg",
+          "credit": "Georges Seurat; Indianapolis Museum of Art, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 1007
+        },
+        {
+          "file": "/demo/seurat/07.jpg",
+          "title": "Moored Boats and Trees",
+          "year": "1890",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Georges_Seurat,_French_-_Moored_Boats_and_Trees_-_Google_Art_Project.jpg",
+          "credit": "Georges Seurat; Philadelphia Museum of Art, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 808
+        },
+        {
+          "file": "/demo/seurat/08.jpg",
+          "title": "Port-en-Bessin, Entrance to the Harbor",
+          "year": "1888",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_Port-en-Bessin_-_Entrance_to_the_Harbor.jpg",
+          "credit": "Georges Seurat; Museum of Modern Art, New York, via Wikimedia Commons",
+          "width": 1280,
+          "height": 1077
+        },
+        {
+          "file": "/demo/seurat/09.jpg",
+          "title": "Grandcamp, Evening",
+          "year": "1885",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Georges-Pierre_Seurat_-_Grandcamp,_un_soir_-_Google_Art_Project.jpg",
+          "credit": "Georges Seurat; Museum of Modern Art, New York, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 1025
+        },
+        {
+          "file": "/demo/seurat/10.jpg",
+          "title": "Young Woman Powdering Herself",
+          "year": "1889-1890",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Georges_Seurat_-_Young_Woman_Powdering_Herself_-_Google_Art_Project.jpg",
+          "credit": "Georges Seurat; Courtauld Gallery, London, via Google Art Project / Wikimedia Commons",
+          "width": 820,
+          "height": 1280
+        }
+      ]
+    },
+    {
+      "slug": "rousseau",
+      "name": "Henri Rousseau",
+      "lifespan": "1844-1910",
+      "movement": "Naive art",
+      "blurb": "Self-taught naive paintings of imagined jungles and dreamlike scenes with flat, sharply outlined foliage, layered greens, frontal figures, and wild animals.",
+      "works": [
+        {
+          "file": "/demo/rousseau/01.jpg",
+          "title": "The Dream",
+          "year": "1910",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Henri_Rousseau_-_Le_R%C3%AAve_-_Google_Art_Project.jpg",
+          "credit": "Henri Rousseau; Museum of Modern Art, New York, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 871
+        },
+        {
+          "file": "/demo/rousseau/02.jpg",
+          "title": "The Sleeping Gypsy",
+          "year": "1897",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Henri_Rousseau_-_La_Boh%C3%A9mienne_endormie_-_Google_Art_Project.jpg",
+          "credit": "Henri Rousseau; Museum of Modern Art, New York, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 832
+        },
+        {
+          "file": "/demo/rousseau/03.jpg",
+          "title": "The Snake Charmer",
+          "year": "1907",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Henri_Rousseau,_known_as_le_Douanier_-_The_Snake_Charmer_-_Google_Art_Project.jpg",
+          "credit": "Henri Rousseau; Musee d'Orsay, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 1133
+        },
+        {
+          "file": "/demo/rousseau/04.jpg",
+          "title": "Tropical Landscape: An American Indian Struggling with a Gorilla",
+          "year": "1910",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Henri_Rousseau_-_Tropical_Landscape,_American_Indian_Struggling_with_a_Gorilla_Google_Art_Project.jpg",
+          "credit": "Henri Rousseau; Virginia Museum of Fine Arts, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 887
+        },
+        {
+          "file": "/demo/rousseau/05.jpg",
+          "title": "The Waterfall",
+          "year": "1910",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Henri_Rousseau_-_The_Waterfall_-_Google_Art_Project.jpg",
+          "credit": "Henri Rousseau; Art Institute of Chicago, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 979
+        },
+        {
+          "file": "/demo/rousseau/06.jpg",
+          "title": "The Equatorial Jungle",
+          "year": "1909",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Henri_Rousseau,_The_Equatorial_Jungle,_1909,_NGA_46688.jpg",
+          "credit": "Henri Rousseau; National Gallery of Art, Washington (CC0), via Wikimedia Commons",
+          "width": 1178,
+          "height": 1280
+        },
+        {
+          "file": "/demo/rousseau/07.jpg",
+          "title": "Fight between a Tiger and a Buffalo",
+          "year": "1908",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Henri_Rousseau_-_Fight_between_a_Tiger_and_a_Buffalo_-_1949.186_-_Cleveland_Museum_of_Art.jpg",
+          "credit": "Henri Rousseau; Cleveland Museum of Art, via Wikimedia Commons",
+          "width": 1280,
+          "height": 1147
+        },
+        {
+          "file": "/demo/rousseau/08.jpg",
+          "title": "The Repast of the Lion",
+          "year": "c. 1907",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:The_Repast_of_the_Lion_MET_DT50.jpg",
+          "credit": "Henri Rousseau; Metropolitan Museum of Art (CC0), via Wikimedia Commons",
+          "width": 1280,
+          "height": 901
+        },
+        {
+          "file": "/demo/rousseau/09.jpg",
+          "title": "Woman in Red in the Forest",
+          "year": "c. 1905",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Henri_Rousseau_-_Femme_en_rouge_dans_la_f%C3%B4ret.jpg",
+          "credit": "Henri Rousseau; Private collection, via Wikimedia Commons",
+          "width": 1050,
+          "height": 1280
+        },
+        {
+          "file": "/demo/rousseau/10.jpg",
+          "title": "Exotic Landscape",
+          "year": "1910",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Rousseau,_Exotic_Landscape_(1910).jpg",
+          "credit": "Henri Rousseau; Norton Simon Museum, via Wikimedia Commons",
+          "width": 1280,
+          "height": 1018
+        }
+      ]
+    },
+    {
+      "slug": "durer",
+      "name": "Albrecht Dürer",
+      "lifespan": "1471-1528",
+      "movement": "Northern Renaissance",
+      "blurb": "Black-and-white engravings and woodcuts with dense, precise hatching and cross-hatching that model form, texture, and light in religious, allegorical, and natural-history subjects.",
+      "works": [
+        {
+          "file": "/demo/durer/01.jpg",
+          "title": "Melencolia I",
+          "year": "1514",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer,_Melencolia_I,_1514,_NGA_6640.jpg",
+          "credit": "Albrecht Durer; National Gallery of Art, Washington (CC0), via Wikimedia Commons",
+          "width": 1000,
+          "height": 1280
+        },
+        {
+          "file": "/demo/durer/02.jpg",
+          "title": "Knight, Death and the Devil",
+          "year": "1513",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer,_Knight,_Death_and_Devil,_1513,_NGA_6637.jpg",
+          "credit": "Albrecht Durer; National Gallery of Art, Washington (CC0), via Wikimedia Commons",
+          "width": 988,
+          "height": 1280
+        },
+        {
+          "file": "/demo/durer/03.jpg",
+          "title": "Saint Jerome in His Study",
+          "year": "1514",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Saint_Jerome_in_His_Study_MET_DP815748.jpg",
+          "credit": "Albrecht Durer; Metropolitan Museum of Art (CC0), via Wikimedia Commons",
+          "width": 982,
+          "height": 1280
+        },
+        {
+          "file": "/demo/durer/04.jpg",
+          "title": "The Rhinoceros",
+          "year": "1515",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_The_Rhinoceros_(NGA_1964.8.697).jpg",
+          "credit": "Albrecht Durer; National Gallery of Art, Washington, via Wikimedia Commons",
+          "width": 1280,
+          "height": 1010
+        },
+        {
+          "file": "/demo/durer/05.jpg",
+          "title": "Adam and Eve",
+          "year": "1504",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer,_Adam_and_Eve,_1504,_Engraving.jpg",
+          "credit": "Albrecht Durer; Morgan Library & Museum, via Wikimedia Commons",
+          "width": 1008,
+          "height": 1280
+        },
+        {
+          "file": "/demo/durer/06.jpg",
+          "title": "The Four Horsemen (The Apocalypse)",
+          "year": "c. 1498",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer,_The_Four_Horsemen,_1498,_NGA_142352.jpg",
+          "credit": "Albrecht Durer; National Gallery of Art, Washington (CC0), via Wikimedia Commons",
+          "width": 921,
+          "height": 1280
+        },
+        {
+          "file": "/demo/durer/07.jpg",
+          "title": "Saint Michael Fighting the Dragon (The Apocalypse)",
+          "year": "c. 1498",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer,_Saint_Michael_Fighting_the_Dragon,_1498,_NGA_142359.jpg",
+          "credit": "Albrecht Durer; National Gallery of Art, Washington (CC0), via Wikimedia Commons",
+          "width": 872,
+          "height": 1280
+        },
+        {
+          "file": "/demo/durer/08.jpg",
+          "title": "Nemesis (The Great Fortune)",
+          "year": "c. 1501-1502",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer,_Nemesis_(The_Great_Fortune),_c._1501-1502,_NGA_6603.jpg",
+          "credit": "Albrecht Durer; National Gallery of Art, Washington (CC0), via Wikimedia Commons",
+          "width": 887,
+          "height": 1280
+        },
+        {
+          "file": "/demo/durer/09.jpg",
+          "title": "The Prodigal Son",
+          "year": "c. 1496",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer,_The_Prodigal_Son,_c._1496,_NGA_6577.jpg",
+          "credit": "Albrecht Durer; National Gallery of Art, Washington (CC0), via Wikimedia Commons",
+          "width": 988,
+          "height": 1280
+        },
+        {
+          "file": "/demo/durer/10.jpg",
+          "title": "The Sea Monster",
+          "year": "c. 1498",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Albrecht_D%C3%BCrer_-_Sea_Monster_(Das_Meerwunder)_(NGA_1943.3.3483).jpg",
+          "credit": "Albrecht Durer; National Gallery of Art, Washington, via Wikimedia Commons",
+          "width": 965,
+          "height": 1280
+        }
+      ]
+    },
+    {
+      "slug": "munch",
+      "name": "Edvard Munch",
+      "lifespan": "1863-1944",
+      "movement": "Expressionism",
+      "blurb": "Expressionist paintings of anxiety, love, illness, and death rendered with swirling contour lines, simplified figures, and intense, non-naturalistic color.",
+      "works": [
+        {
+          "file": "/demo/munch/01.jpg",
+          "title": "The Scream",
+          "year": "1893",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Scream_-_NG.M.00939_-_National_Museum_of_Art,_Architecture_and_Design.jpg",
+          "credit": "Edvard Munch; National Museum of Art, Architecture and Design, Oslo, via Wikimedia Commons",
+          "width": 1031,
+          "height": 1280
+        },
+        {
+          "file": "/demo/munch/02.jpg",
+          "title": "Madonna",
+          "year": "1894",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Madonna_-_Google_Art_Project.jpg",
+          "credit": "Edvard Munch; Munch Museum, Oslo, via Google Art Project / Wikimedia Commons",
+          "width": 971,
+          "height": 1280
+        },
+        {
+          "file": "/demo/munch/03.jpg",
+          "title": "Vampire",
+          "year": "1895",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Vampire_(1895)_-_Google_Art_Project.jpg",
+          "credit": "Edvard Munch; Munch Museum, Oslo, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 1048
+        },
+        {
+          "file": "/demo/munch/04.jpg",
+          "title": "Starry Night",
+          "year": "1893",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Starry_Night_(1893_Getty).jpg",
+          "credit": "Edvard Munch; J. Paul Getty Museum, via Wikimedia Commons",
+          "width": 1280,
+          "height": 1242
+        },
+        {
+          "file": "/demo/munch/05.jpg",
+          "title": "Anxiety",
+          "year": "1894",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Anxiety_-_Google_Art_Project.jpg",
+          "credit": "Edvard Munch; Munch Museum, Oslo, via Google Art Project / Wikimedia Commons",
+          "width": 992,
+          "height": 1280
+        },
+        {
+          "file": "/demo/munch/06.jpg",
+          "title": "The Sick Child",
+          "year": "1885-1886",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Sick_Child_-_NG.M.00839_-_National_Museum_of_Art,_Architecture_and_Design.jpg",
+          "credit": "Edvard Munch; National Museum of Art, Architecture and Design, Oslo, via Wikimedia Commons",
+          "width": 1262,
+          "height": 1280
+        },
+        {
+          "file": "/demo/munch/07.jpg",
+          "title": "Death in the Sickroom",
+          "year": "1893",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Death_in_the_Sickroom_-_Google_Art_Project.jpg",
+          "credit": "Edvard Munch; Munch Museum, Oslo, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 1076
+        },
+        {
+          "file": "/demo/munch/08.jpg",
+          "title": "Jealousy",
+          "year": "1907",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_Jealousy_-_Google_Art_Project.jpg",
+          "credit": "Edvard Munch; Munch Museum, Oslo, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 985
+        },
+        {
+          "file": "/demo/munch/09.jpg",
+          "title": "Summer Night. The Voice",
+          "year": "1896",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Edvard_Munch_-_The_Voice_,_Summer_Night_-_Google_Art_Project.jpg",
+          "credit": "Edvard Munch; Munch Museum, Oslo, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 967
+        },
+        {
+          "file": "/demo/munch/10.jpg",
+          "title": "The Girls on the Bridge",
+          "year": "1901",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Munch_Girls_on_the_pier.jpg",
+          "credit": "Edvard Munch; National Museum of Art, Architecture and Design, Oslo, via Wikimedia Commons",
+          "width": 1171,
+          "height": 1280
+        }
+      ]
     }
   ]
 }
