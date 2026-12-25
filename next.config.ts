@@ -1,17 +1,22 @@
 import type { NextConfig } from "next";
 
+const demoFiles = ["./public/demo/**/*"];
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Demo artworks are read from disk by the learning and drawing pipelines.
+  outputFileTracingIncludes: {
+    "/learn": demoFiles,
+    "/learn/[id]": demoFiles,
+    "/draw": demoFiles,
+    "/api/media/artwork/[id]": demoFiles,
+  },
+  serverExternalPackages: ["sharp"],
   turbopack: {
     rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
+      "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },
     },
   },
+  experimental: { serverActions: { bodySizeLimit: "5mb" } },
 };
 
 export default nextConfig;

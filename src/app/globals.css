@@ -1,26 +1,31 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #121110;
+  --color-ink-2: #1b1a18;
+  --color-ink-3: #24221f;
+  --color-line: #2f2c28;
+  --color-paper: #ece6da;
+  --color-muted: #a39b8c;
+  --color-faint: #6b6458;
+  --color-accent: #d9774b;
+  --color-ok: #8fb37a;
+  --color-warn: #d9b25b;
+  --color-bad: #d76a5e;
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+html { color-scheme: dark; }
+body { background: var(--color-ink); color: var(--color-paper); }
+::selection { background: var(--color-accent); color: var(--color-ink); }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40; }
+@utility btn-primary { @apply btn bg-paper text-ink hover:bg-white; }
+@utility btn-ghost { @apply btn border border-line text-paper hover:border-muted; }
+@utility btn-danger { @apply btn border border-bad/40 text-bad hover:bg-bad/10; }
+@utility field { @apply w-full rounded-xl border border-line bg-ink-2 px-4 py-3 text-paper outline-none placeholder:text-faint focus:border-muted; }
+@utility label { @apply mb-2 block text-xs tracking-[0.14em] text-muted uppercase; }
+@utility card { @apply rounded-2xl border border-line bg-ink-2; }
+@utility eyebrow { @apply text-xs tracking-[0.18em] text-muted uppercase; }

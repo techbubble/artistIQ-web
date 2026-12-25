@@ -1,0 +1,658 @@
+{
+  "artists": [
+    {
+      "slug": "hokusai",
+      "name": "Katsushika Hokusai",
+      "lifespan": "1760-1849",
+      "movement": "Ukiyo-e",
+      "blurb": "Edo-period woodblock landscapes with bold outlines, flat areas of Prussian blue and earth tones, and Mount Fuji framed by waves, weather, and daily life.",
+      "works": [
+        {
+          "file": "/demo/hokusai/01.jpg",
+          "title": "Under the Wave off Kanagawa (The Great Wave)",
+          "year": "c. 1830-1832",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:%E5%86%A8%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E7%A5%9E%E5%A5%88%E5%B7%9D%E6%B2%96%E6%B5%AA%E8%A3%8F-Under_the_Wave_off_Kanagawa_(Kanagawa_oki_nami_ura),_also_known_as_The_Great_Wave,_from_the_series_Thirty-six_Views_of_Mount_Fuji_(Fugaku_sanj%C5%ABrokkei)_MET_DP141063.jpg",
+          "credit": "Katsushika Hokusai; Metropolitan Museum of Art (CC0), via Wikimedia Commons",
+          "width": 1280,
+          "height": 884
+        },
+        {
+          "file": "/demo/hokusai/02.jpg",
+          "title": "South Wind, Clear Sky (Red Fuji)",
+          "year": "c. 1830-1832",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:%E5%86%A8%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E5%87%B1%E9%A2%A8%E5%BF%AB%E6%99%B4-South_Wind,_Clear_Sky_(Gaif%C5%AB_kaisei),_also_known_as_Red_Fuji,_from_the_series_Thirty-six_Views_of_Mount_Fuji_(Fugaku_sanj%C5%ABrokkei)_MET_DP140971.jpg",
+          "credit": "Katsushika Hokusai; Metropolitan Museum of Art (CC0), via Wikimedia Commons",
+          "width": 1280,
+          "height": 882
+        },
+        {
+          "file": "/demo/hokusai/03.jpg",
+          "title": "Ejiri in Suruga Province",
+          "year": "c. 1830-1832",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:%E5%86%A8%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E9%A7%BF%E5%B7%9E%E6%B1%9F%E5%B0%BB-Ejiri_in_Suruga_Province_(Sunsh%C5%AB_Ejiri),_from_the_series_Thirty-six_Views_of_Mount_Fuji_(Fugaku_sanj%C5%ABrokkei)_MET_DP140977.jpg",
+          "credit": "Katsushika Hokusai; Metropolitan Museum of Art (CC0), via Wikimedia Commons",
+          "width": 1280,
+          "height": 893
+        },
+        {
+          "file": "/demo/hokusai/04.jpg",
+          "title": "View of Fuji from the Minobu River",
+          "year": "c. 1830-1832",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:%E5%86%A8%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E8%BA%AB%E5%BB%B6%E5%B7%9D%E8%A3%8F%E4%B8%8D%E4%BA%8C-View_from_the_Other_Side_of_Fuji_from_the_Minobu_River_(Minobugawa_ura_Fuji),_from_the_series_Thirty-six_Views_of_Mount_Fuji_(Fugaku_sanj%C5%ABrokkei)_MET_DP140978.jpg",
+          "credit": "Katsushika Hokusai; Metropolitan Museum of Art (CC0), via Wikimedia Commons",
+          "width": 1280,
+          "height": 867
+        },
+        {
+          "file": "/demo/hokusai/05.jpg",
+          "title": "Fujimigahara in Owari Province",
+          "year": "c. 1830-1832",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:%E5%86%A8%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E5%B0%BE%E5%B7%9E%E4%B8%8D%E4%BA%8C%E8%A6%8B%E5%8E%9F-Fujimigahara_in_Owari_Province_(Bish%C5%AB_Fujimigahara),_from_the_series_Thirty-six_Views_of_Mount_Fuji_(Fugaku_sanj%C5%ABrokkei)_MET_DP140982.jpg",
+          "credit": "Katsushika Hokusai; Metropolitan Museum of Art (CC0), via Wikimedia Commons",
+          "width": 1280,
+          "height": 869
+        },
+        {
+          "file": "/demo/hokusai/06.jpg",
+          "title": "Fuji Seen from Kanaya on the Tokaido",
+          "year": "c. 1830-1832",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:%E5%86%A8%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E6%9D%B1%E6%B5%B7%E9%81%93%E9%87%91%E8%B0%B7%E3%81%AE%E4%B8%8D%E4%BA%8C-Fuji_Seen_from_Kanaya_on_the_T%C5%8Dkaid%C5%8D_(T%C5%8Dkaid%C5%8D_Kanaya_no_Fuji),_from_the_series_Thirty-six_Views_of_Mount_Fuji_(Fugaku_sanj%C5%ABrokkei)_MET_DP141002.jpg",
+          "credit": "Katsushika Hokusai; Metropolitan Museum of Art (CC0), via Wikimedia Commons",
+          "width": 1280,
+          "height": 879
+        },
+        {
+          "file": "/demo/hokusai/07.jpg",
+          "title": "Storm below Mount Fuji",
+          "year": "c. 1830-1832",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:%E5%86%A8%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E5%B1%B1%E4%B8%8B%E7%99%BD%E9%9B%A8-Storm_below_Mount_Fuji_(Sanka_no_haku_u),_from_the_series_Thirty-six_Views_of_Mount_Fuji_(Fugaku_sanj%C5%ABrokkei)_MET_DP141054.jpg",
+          "credit": "Katsushika Hokusai; Metropolitan Museum of Art (CC0), via Wikimedia Commons",
+          "width": 1280,
+          "height": 874
+        },
+        {
+          "file": "/demo/hokusai/08.jpg",
+          "title": "Hodogaya on the Tokaido",
+          "year": "c. 1830-1832",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:%E5%86%A8%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E6%9D%B1%E6%B5%B7%E9%81%93%E4%BF%9D%E5%9C%9F%E3%82%B1%E8%B0%B7-Hodogaya_on_the_T%C5%8Dkaid%C5%8D_(T%C5%8Dkaid%C5%8D_Hodogaya),_from_the_series_Thirty-six_Views_of_Mount_Fuji_(Fugaku_sanj%C5%ABrokkei)_MET_DP141024.jpg",
+          "credit": "Katsushika Hokusai; Metropolitan Museum of Art (CC0), via Wikimedia Commons",
+          "width": 1280,
+          "height": 872
+        },
+        {
+          "file": "/demo/hokusai/09.jpg",
+          "title": "Kajikazawa in Kai Province",
+          "year": "c. 1830-1832",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:%E5%86%A8%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E7%94%B2%E5%B7%9E%E7%9F%B3%E7%8F%AD%E6%B2%A2-Kajikazawa_in_Kai_Province_(K%C5%8Dsh%C5%AB_Kajikazawa),_from_the_series_Thirty-six_Views_of_Mount_Fuji_(Fugaku_sanj%C5%ABrokkei)_MET_DP140973.jpg",
+          "credit": "Katsushika Hokusai; Metropolitan Museum of Art (CC0), via Wikimedia Commons",
+          "width": 1280,
+          "height": 849
+        },
+        {
+          "file": "/demo/hokusai/10.jpg",
+          "title": "Umezawa Manor in Sagami Province",
+          "year": "c. 1830-1832",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:%E5%86%A8%E5%B6%BD%E4%B8%89%E5%8D%81%E5%85%AD%E6%99%AF_%E7%9B%B8%E5%B7%9E%E6%A2%85%E6%B2%A2%E5%B7%A6-Umezawa_Manor_in_Sagami_Province_(S%C5%8Dsh%C5%AB_Umezawa_zai),_from_the_series_Thirty-six_Views_of_Mount_Fuji_(Fugaku_sanj%C5%ABrokkei)_MET_DP141076.jpg",
+          "credit": "Katsushika Hokusai; Metropolitan Museum of Art (CC0), via Wikimedia Commons",
+          "width": 1280,
+          "height": 870
+        }
+      ]
+    },
+    {
+      "slug": "van-gogh",
+      "name": "Vincent van Gogh",
+      "lifespan": "1853-1890",
+      "movement": "Post-Impressionism",
+      "blurb": "Arles and Saint-Remy oil paintings built from thick, rhythmic directional brushstrokes, saturated complementary color, and swirling skies.",
+      "works": [
+        {
+          "file": "/demo/van-gogh/01.jpg",
+          "title": "Starry Night Over the Rhone",
+          "year": "1888",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+          "credit": "Vincent van Gogh; Musee d'Orsay, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 989
+        },
+        {
+          "file": "/demo/van-gogh/02.jpg",
+          "title": "The Bedroom",
+          "year": "1888",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_De_slaapkamer_-_Google_Art_Project.jpg",
+          "credit": "Vincent van Gogh; Van Gogh Museum, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 1016
+        },
+        {
+          "file": "/demo/van-gogh/03.jpg",
+          "title": "The Pink Peach Tree",
+          "year": "1888",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_De_roze_perzikboom_-_Google_Art_Project.jpg",
+          "credit": "Vincent van Gogh; Kroller-Muller Museum, via Google Art Project / Wikimedia Commons",
+          "width": 944,
+          "height": 1280
+        },
+        {
+          "file": "/demo/van-gogh/04.jpg",
+          "title": "The Langlois Bridge",
+          "year": "1888",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_De_brug_van_Langlois_-_Google_Art_Project.jpg",
+          "credit": "Vincent van Gogh; Kroller-Muller Museum, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 1031
+        },
+        {
+          "file": "/demo/van-gogh/05.jpg",
+          "title": "The Harvest",
+          "year": "1888",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_De_oogst_-_Google_Art_Project.jpg",
+          "credit": "Vincent van Gogh; Van Gogh Museum, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 1011
+        },
+        {
+          "file": "/demo/van-gogh/06.jpg",
+          "title": "Sunflowers (Vase with Twelve Sunflowers)",
+          "year": "1889",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Vincent_Willem_van_Gogh,_Dutch_-_Sunflowers_-_Google_Art_Project.jpg",
+          "credit": "Vincent van Gogh; Philadelphia Museum of Art, via Google Art Project / Wikimedia Commons",
+          "width": 1006,
+          "height": 1280
+        },
+        {
+          "file": "/demo/van-gogh/07.jpg",
+          "title": "Road with Cypress and Star",
+          "year": "1890",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Road_with_Cypress_and_Star_-_c._12-15_May_1890.jpg",
+          "credit": "Vincent van Gogh; Kroller-Muller Museum, via Google Arts & Culture / Wikimedia Commons",
+          "width": 1016,
+          "height": 1280
+        },
+        {
+          "file": "/demo/van-gogh/08.jpg",
+          "title": "The Sower",
+          "year": "1888",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_The_Sower_-_c._17-28_June_1888.jpg",
+          "credit": "Vincent van Gogh; Kroller-Muller Museum, via Google Arts & Culture / Wikimedia Commons",
+          "width": 1280,
+          "height": 1020
+        },
+        {
+          "file": "/demo/van-gogh/09.jpg",
+          "title": "Olive Trees",
+          "year": "1889",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Olive_Trees_-_Google_Art_Project_(Minneapolis_Institute_of_Arts).jpg",
+          "credit": "Vincent van Gogh; Minneapolis Institute of Art, via Google Art Project / Wikimedia Commons",
+          "width": 1280,
+          "height": 1022
+        },
+        {
+          "file": "/demo/van-gogh/10.jpg",
+          "title": "Wheat Field Behind Saint-Paul Hospital with a Reaper",
+          "year": "1889",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Wheat_Field_Behind_Saint-Paul_Hospital_with_a_Reaper_-_Google_Art_%26_Culture.jpg",
+          "credit": "Vincent van Gogh; Museum Folkwang, via Google Arts & Culture / Wikimedia Commons",
+          "width": 1280,
+          "height": 1048
+        }
+      ]
+    },
+    {
+      "slug": "hilma-af-klint",
+      "name": "Hilma af Klint",
+      "lifespan": "1862-1944",
+      "movement": "Abstract art",
+      "blurb": "Monumental tempera abstractions of spirals, petals, circles, and calligraphic loops on flat pastel grounds, organized in symbolic series.",
+      "works": [
+        {
+          "file": "/demo/hilma-af-klint/01.jpg",
+          "title": "The Ten Largest, No. 1, Childhood",
+          "year": "1907",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Hilma_af_Klint_-_The_Ten_Largest_No._1_-_Childhood_-_1907.jpg",
+          "credit": "Hilma af Klint; Hilma af Klint Foundation, via Wikimedia Commons",
+          "width": 964,
+          "height": 1280
+        },
+        {
+          "file": "/demo/hilma-af-klint/02.jpg",
+          "title": "The Ten Largest, No. 2, Childhood",
+          "year": "1907",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Hilma_af_Klint_-_The_Ten_Largest_No._2_-_Childhood_-_1907.jpg",
+          "credit": "Hilma af Klint; Hilma af Klint Foundation, via Wikimedia Commons",
+          "width": 951,
+          "height": 1280
+        },
+        {
+          "file": "/demo/hilma-af-klint/03.jpg",
+          "title": "The Ten Largest, No. 3, Youth",
+          "year": "1907",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Hilma_af_Klint_-_The_Ten_Largest_No._3_-_Youth_-_1907.jpg",
+          "credit": "Hilma af Klint; Hilma af Klint Foundation, via Wikimedia Commons",
+          "width": 960,
+          "height": 1280
+        },
+        {
+          "file": "/demo/hilma-af-klint/04.jpg",
+          "title": "The Ten Largest, No. 4, Youth",
+          "year": "1907",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Hilma_af_Klint_-_The_Ten_Largest_No._4_-_Youth_-_1907.jpg",
+          "credit": "Hilma af Klint; Hilma af Klint Foundation, via Wikimedia Commons",
+          "width": 954,
+          "height": 1280
+        },
+        {
+          "file": "/demo/hilma-af-klint/05.jpg",
+          "title": "The Ten Largest, No. 5, Adulthood",
+          "year": "1907",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Hilma_af_Klint_-_The_Ten_Largest_No._5_-_Adulthood_-_1907.jpg",
+          "credit": "Hilma af Klint; Hilma af Klint Foundation, via Wikimedia Commons",
+          "width": 958,
+          "height": 1280
+        },
+        {
+          "file": "/demo/hilma-af-klint/06.jpg",
+          "title": "The Ten Largest, No. 6, Adulthood",
+          "year": "1907",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Hilma_af_Klint_-_The_Ten_Largest_No._6_-_1907.jpg",
+          "credit": "Hilma af Klint; Hilma af Klint Foundation, via Wikimedia Commons",
+          "width": 951,
+          "height": 1280
+        },
+        {
+          "file": "/demo/hilma-af-klint/07.jpg",
+          "title": "The Ten Largest, No. 7, Adulthood",
+          "year": "1907",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Hilma_af_Klint_-_The_Ten_Largest_No._7_-_Adulthood_-_1907.jpg",
+          "credit": "Hilma af Klint; Hilma af Klint Foundation, via Wikimedia Commons",
+          "width": 965,
+          "height": 1280
+        },
+        {
+          "file": "/demo/hilma-af-klint/08.jpg",
+          "title": "The Ten Largest, No. 8, Adulthood",
+          "year": "1907",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Hilma_af_Klint_-_The_Ten_Largest_No._8_-_Adulthood_-_1907.jpg",
+          "credit": "Hilma af Klint; Hilma af Klint Foundation, via Wikimedia Commons",
+          "width": 965,
+          "height": 1280
+        },
+        {
+          "file": "/demo/hilma-af-klint/09.jpg",
+          "title": "The Ten Largest, No. 9, Old Age",
+          "year": "1907",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Hilma_af_Klint_-_The_Ten_Largest_No._9_-_1907.jpg",
+          "credit": "Hilma af Klint; Hilma af Klint Foundation, via Wikimedia Commons",
+          "width": 962,
+          "height": 1280
+        },
+        {
+          "file": "/demo/hilma-af-klint/10.jpg",
+          "title": "The Ten Largest, No. 10, Old Age",
+          "year": "1907",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Hilma_af_Klint_%E2%80%94_The_Ten_Largest_%E2%80%94_Number_10_Old_Age.jpg",
+          "credit": "Hilma af Klint; photograph by Gsimonov, via Wikimedia Commons",
+          "width": 908,
+          "height": 1280
+        }
+      ]
+    },
+    {
+      "slug": "mondrian",
+      "name": "Piet Mondrian",
+      "lifespan": "1872-1944",
+      "movement": "De Stijl",
+      "blurb": "Neoplastic compositions of black orthogonal lines dividing white fields with a few flat planes of primary red, yellow, and blue.",
+      "works": [
+        {
+          "file": "/demo/mondrian/01.jpg",
+          "title": "Composition No. III, with Red, Blue, Yellow and Black",
+          "year": "1929",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Piet_Mondrian_-_Composition_No._III,_with_red,_blue,_yellow_and_black,_1929.jpg",
+          "credit": "Piet Mondrian, via Wikimedia Commons",
+          "width": 1280,
+          "height": 1275
+        },
+        {
+          "file": "/demo/mondrian/02.jpg",
+          "title": "Composition No. I, with Red and Black",
+          "year": "1929",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Mondrian_-_Composition_no._I,_avec_rouge_et_noir,_1929.jpg",
+          "credit": "Piet Mondrian; Kunstmuseum Basel, via Wikimedia Commons",
+          "width": 1267,
+          "height": 1280
+        },
+        {
+          "file": "/demo/mondrian/03.jpg",
+          "title": "Composition with Red and Blue",
+          "year": "1933",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Mondrian_-_Composition_with_Red_and_Blue,_1933.jpg",
+          "credit": "Piet Mondrian, via Wikimedia Commons",
+          "width": 1028,
+          "height": 1280
+        },
+        {
+          "file": "/demo/mondrian/04.jpg",
+          "title": "Tableau I: Lozenge with Four Lines and Gray",
+          "year": "1926",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Mondrian_-_Tableau_I_Lozenge_with_Four_Lines_and_Gray,_1926.jpg",
+          "credit": "Piet Mondrian; Museum of Modern Art, via Wikimedia Commons",
+          "width": 1259,
+          "height": 1280
+        },
+        {
+          "file": "/demo/mondrian/05.jpg",
+          "title": "Composition with Yellow, Red, Black, Blue, and Gray",
+          "year": "1920",
+          "license": "CC BY-SA 4.0",
+          "source": "https://commons.wikimedia.org/wiki/File:Amsterdam_-_Stedelijk_Museum_-_Piet_Mondrian_(1872-1944)_-_Composition_with_Yellow,_Red,_Black,_Blue,_and_Gray_(A_9864)_1920.jpg",
+          "credit": "Piet Mondrian; Stedelijk Museum Amsterdam; photograph by Txllxt TxllxT (CC BY-SA 4.0), via Wikimedia Commons",
+          "width": 1280,
+          "height": 1092
+        },
+        {
+          "file": "/demo/mondrian/06.jpg",
+          "title": "Composition",
+          "year": "1921",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Composition,_1921_-_Piet_Mondrian,_MET_DT4479.jpg",
+          "credit": "Piet Mondrian; Metropolitan Museum of Art (CC0), via Wikimedia Commons",
+          "width": 1272,
+          "height": 1280
+        },
+        {
+          "file": "/demo/mondrian/07.jpg",
+          "title": "Tableau 3 with Red-Orange, Yellow, Black, Blue and Gray",
+          "year": "1921",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Tableau_3_with_red-orange,_yellow,_black,_blue_and_grey,_1921,_Piet_Mondrian.jpg",
+          "credit": "Piet Mondrian; photograph by Paradise Chronicle, via Wikimedia Commons",
+          "width": 1089,
+          "height": 1280
+        },
+        {
+          "file": "/demo/mondrian/08.jpg",
+          "title": "Composition in White, Black, and Red",
+          "year": "1936",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Mondrian_-_Composition_in_White,_Black,_and_Red_Paris,_1936.jpg",
+          "credit": "Piet Mondrian; Museum of Modern Art, via Wikimedia Commons",
+          "width": 1280,
+          "height": 1261
+        },
+        {
+          "file": "/demo/mondrian/09.jpg",
+          "title": "Composition with Blue and Yellow",
+          "year": "1932",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Mondrian_-_Composition_with_Blue_and_Yellow,_1932.jpg",
+          "credit": "Piet Mondrian; Philadelphia Museum of Art, via Wikimedia Commons",
+          "width": 1051,
+          "height": 1280
+        },
+        {
+          "file": "/demo/mondrian/10.jpg",
+          "title": "Composition No. II, with Red and Blue",
+          "year": "1929",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Mondrian_-_Composition_No._II,_with_Red_and_Blue,_1929.jpg",
+          "credit": "Piet Mondrian; Museum of Modern Art, via Wikimedia Commons",
+          "width": 1028,
+          "height": 1280
+        }
+      ]
+    },
+    {
+      "slug": "ohara-koson",
+      "name": "Ohara Koson",
+      "lifespan": "1877-1945",
+      "movement": "Shin-hanga",
+      "blurb": "Vertical bird-and-flower woodblock prints with a single subject, soft graded backgrounds, and restrained, naturalistic color.",
+      "works": [
+        {
+          "file": "/demo/ohara-koson/01.jpg",
+          "title": "Two Geese",
+          "year": "c. 1900-1930",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Twee_ganzen,_RP-P-1961-153.jpg",
+          "credit": "Ohara Koson; Rijksmuseum, Amsterdam (CC0), via Wikimedia Commons",
+          "width": 735,
+          "height": 1280
+        },
+        {
+          "file": "/demo/ohara-koson/02.jpg",
+          "title": "Crow and Full Moon",
+          "year": "c. 1900-1930",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Kraai_bij_volle_maan,_RP-P-1961-155.jpg",
+          "credit": "Ohara Koson; Rijksmuseum, Amsterdam (CC0), via Wikimedia Commons",
+          "width": 753,
+          "height": 1280
+        },
+        {
+          "file": "/demo/ohara-koson/03.jpg",
+          "title": "Kingfisher Hunting a Fish",
+          "year": "c. 1900",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:IJsvogel_jagend_op_vis,_RP-P-1961-154.jpg",
+          "credit": "Ohara Koson; Rijksmuseum, Amsterdam (CC0), via Wikimedia Commons",
+          "width": 707,
+          "height": 1280
+        },
+        {
+          "file": "/demo/ohara-koson/04.jpg",
+          "title": "Bull-headed Shrike and Spider",
+          "year": "c. 1900-1930",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Buffelkopklauwier_en_spin,_RP-P-2004-1175.jpg",
+          "credit": "Ohara Koson; Rijksmuseum, Amsterdam (CC0), via Wikimedia Commons",
+          "width": 706,
+          "height": 1280
+        },
+        {
+          "file": "/demo/ohara-koson/05.jpg",
+          "title": "Dragonfly and Lotus",
+          "year": "c. 1900-1930",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Libelle_en_lotus,_RP-P-2005-459.jpg",
+          "credit": "Ohara Koson; Rijksmuseum, Amsterdam (CC0), via Wikimedia Commons",
+          "width": 689,
+          "height": 1280
+        },
+        {
+          "file": "/demo/ohara-koson/06.jpg",
+          "title": "Long-eared Owl on a Bare Branch",
+          "year": "c. 1900-1930",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Ransuil_op_kale_boomtak,_RP-P-2005-456.jpg",
+          "credit": "Ohara Koson; Rijksmuseum, Amsterdam (CC0), via Wikimedia Commons",
+          "width": 685,
+          "height": 1280
+        },
+        {
+          "file": "/demo/ohara-koson/07.jpg",
+          "title": "Japanese Crane on a Pine Branch",
+          "year": "c. 1900-1930",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Japanse_kraanvogel_op_tak_van_pijnboom,_RP-P-2005-452.jpg",
+          "credit": "Ohara Koson; Rijksmuseum, Amsterdam (CC0), via Wikimedia Commons",
+          "width": 673,
+          "height": 1280
+        },
+        {
+          "file": "/demo/ohara-koson/08.jpg",
+          "title": "Sparrows on a Snow-covered Berry Bush",
+          "year": "c. 1900-1945",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Mussen_op_besneeuwde_bessenstruik,_RP-P-2005-463.jpg",
+          "credit": "Ohara Koson; Rijksmuseum, Amsterdam (CC0), via Wikimedia Commons",
+          "width": 471,
+          "height": 1280
+        },
+        {
+          "file": "/demo/ohara-koson/09.jpg",
+          "title": "Heron on a Snow-covered Branch",
+          "year": "c. 1925-1936",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Reiger_op_besneeuwde_boomtak,_RP-P-2005-474.jpg",
+          "credit": "Ohara Koson; Rijksmuseum, Amsterdam (CC0), via Wikimedia Commons",
+          "width": 673,
+          "height": 1280
+        },
+        {
+          "file": "/demo/ohara-koson/10.jpg",
+          "title": "Peony and Butterfly",
+          "year": "c. 1925-1936",
+          "license": "CC0",
+          "source": "https://commons.wikimedia.org/wiki/File:Pioenroos_met_vlinder,_RP-P-1999-384.jpg",
+          "credit": "Ohara Koson; Rijksmuseum, Amsterdam (CC0), via Wikimedia Commons",
+          "width": 592,
+          "height": 1280
+        }
+      ]
+    },
+    {
+      "slug": "mucha",
+      "name": "Alphonse Mucha",
+      "lifespan": "1860-1939",
+      "movement": "Art Nouveau",
+      "blurb": "Decorative panels and posters of idealized women framed by halos, floral ornament, and flowing hair, rendered in soft muted lithographic color.",
+      "works": [
+        {
+          "file": "/demo/mucha/01.jpg",
+          "title": "The Arts: Painting",
+          "year": "1898",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_The_Arts_Painting,_1898.jpg",
+          "credit": "Alphonse Mucha, via Wikimedia Commons",
+          "width": 823,
+          "height": 1280
+        },
+        {
+          "file": "/demo/mucha/02.jpg",
+          "title": "The Arts: Poetry",
+          "year": "1898",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_The_Arts_Poetry,_1898.jpg",
+          "credit": "Alphonse Mucha, via Wikimedia Commons",
+          "width": 837,
+          "height": 1280
+        },
+        {
+          "file": "/demo/mucha/03.jpg",
+          "title": "The Arts: Music",
+          "year": "1898",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_The_Arts_Music,_1898.jpg",
+          "credit": "Alphonse Mucha, via Wikimedia Commons",
+          "width": 816,
+          "height": 1280
+        },
+        {
+          "file": "/demo/mucha/04.jpg",
+          "title": "Byzantine Heads: Blonde",
+          "year": "1897",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_Byzantine_Head_Blonde,_1897.jpg",
+          "credit": "Alphonse Mucha, via Wikimedia Commons",
+          "width": 897,
+          "height": 1280
+        },
+        {
+          "file": "/demo/mucha/05.jpg",
+          "title": "Reverie",
+          "year": "1898",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_R%C3%AAverie,_1898.jpg",
+          "credit": "Alphonse Mucha, via Wikimedia Commons",
+          "width": 967,
+          "height": 1280
+        },
+        {
+          "file": "/demo/mucha/06.jpg",
+          "title": "Ivy",
+          "year": "1901",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Ivy_(1901)_by_Alfons_Mucha.jpg",
+          "credit": "Alphonse Mucha, via Wikimedia Commons",
+          "width": 953,
+          "height": 1280
+        },
+        {
+          "file": "/demo/mucha/07.jpg",
+          "title": "Laurel",
+          "year": "1901",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Laurel_(1901)_by_Alfons_Mucha.jpg",
+          "credit": "Alphonse Mucha, via Wikimedia Commons",
+          "width": 931,
+          "height": 1280
+        },
+        {
+          "file": "/demo/mucha/08.jpg",
+          "title": "Zodiac",
+          "year": "1896",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Alphonse_Mucha_-_Zodiac,_1869.jpg",
+          "credit": "Alphonse Mucha, via Google Arts & Culture / Wikimedia Commons",
+          "width": 964,
+          "height": 1280
+        },
+        {
+          "file": "/demo/mucha/09.jpg",
+          "title": "Princess Hyacinth",
+          "year": "1911",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Alfons_Mucha_-_Princess_Hyacinth.jpg",
+          "credit": "Alphonse Mucha, via Wikimedia Commons",
+          "width": 861,
+          "height": 1280
+        },
+        {
+          "file": "/demo/mucha/10.jpg",
+          "title": "Job",
+          "year": "1896",
+          "license": "Public domain",
+          "source": "https://commons.wikimedia.org/wiki/File:Alphonse_Mucha_-_Job_-_Google_Art_Project.jpg",
+          "credit": "Alphonse Mucha, via Google Art Project / Wikimedia Commons",
+          "width": 847,
+          "height": 1280
+        }
+      ]
+    }
+  ]
+}
