@@ -8,6 +8,12 @@ import { inArray } from "drizzle-orm";
 import { gate } from "./gate";
 import { renderInStyle } from "./generate";
 import { applyProvenance } from "./watermark";
+import { reviewDrawing } from "./review";
+import type { DrawingReview } from "./types";
+
+const MAX_ATTEMPTS = 3;
+const score = (r: { styleMatch: number; promptMatch: number; anomalies: string[]; violations: string[] }) =>
+  Math.min(r.styleMatch, r.promptMatch) - 0.1 * r.anomalies.length - 0.3 * r.violations.length;
 
 export async function runDrawing(id: string, site: string) {
   const t0 = Date.now();
@@ -28,14 +34,35 @@ export async function runDrawing(id: string, site: string) {
     const exIds = ver.strand.learnedFrom.exemplars;
     const refs = exIds.length ? await db.select().from(artworks).where(inArray(artworks.id, exIds)) : [];
     const references = await Promise.all(refs.map(async (a) => forModel(await loadArtworkBytes(a), 768)));
-    const raw = await renderInStyle({ strand: ver.strand, interpretation: verdict.interpretation || d.prompt, aspectRatio: d.aspectRatio, references });
+    const interpretation = verdict.interpretation || d.prompt;
+    let best: { raw: Buffer; review: DrawingReview } | null = null;
+    let feedback: string | undefined;
+    for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
+      await db.update(drawings).set({ status: "generating", attempts: attempt }).where(eq(drawings.id, id));
+      const candidate = await renderInStyle({ strand: ver.strand, interpretation, aspectRatio: d.aspectRatio, references, feedback });
+      await db.update(drawings).set({ status: "reviewing" }).where(eq(drawings.id, id));
+      const review = { ...(await reviewDrawing({ strand: ver.strand, interpretation, image: candidate, references })), attempt };
+      metric("draw.review", 1, { outcome: review.pass ? "pass" : "reject", attempt: String(attempt) });
+      if (!best || (review.pass && !best.review.pass) || score(review) > score(best.review)) best = { raw: candidate, review };
+      if (review.pass) break;
+      feedback = [review.fixes, ...review.anomalies.map((a) => "Defect: " + a), ...review.violations.map((v) => "Violation: " + v)].filter(Boolean).join("\n");
+    }
+    if (!best || !best.review.pass) {
+      await db.update(drawings).set({
+        status: "failed", review: best?.review ?? null,
+        error: `No attempt met the bar for ${dna.artistName}'s style after ${MAX_ATTEMPTS} tries, so nothing was released.`,
+      }).where(eq(drawings.id, id));
+      metric("draw.outcome", 1, { outcome: "rejected_by_review" });
+      return;
+    }
+    const raw = best.raw;
     const out = await applyProvenance(raw, {
       dnaName: dna.name, artist: dna.artistName, address: dna.address, code: d.code, site, fingerprint: ver.fingerprint,
     });
     const pathname = `drawings/${d.userId}/${d.id}.png`;
     await putPrivate(pathname, out.full, "image/png");
     await db.update(drawings).set({
-      status: "ready", pathname, width: out.width, height: out.height, hashArt: out.hashArt, hashFull: out.hashFull,
+      status: "ready", review: best.review, pathname, width: out.width, height: out.height, hashArt: out.hashArt, hashFull: out.hashFull,
     }).where(eq(drawings.id, id));
     metric("draw.outcome", 1, { outcome: "ok" });
     metric("draw.latency_ms", Date.now() - t0);

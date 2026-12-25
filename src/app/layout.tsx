@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { cookies } from "next/headers";
+import { Analytics } from "@vercel/analytics/next";
 import { Header } from "@/components/header";
 import "./globals.css";
 
@@ -8,9 +9,16 @@ const sans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 const serif = Instrument_Serif({ variable: "--font-instrument-serif", subsets: ["latin"], weight: "400", style: ["normal", "italic"] });
 
+const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "https://artist-iq.vercel.app";
+const description = "Teach an AI your style as a DNA, private or public. New drawings made with it stay within what the artist would make, and always credit them.";
+
 export const metadata: Metadata = {
-  title: { default: "artistIQ", template: "%s | artistIQ" },
-  description: "Teach an AI your style as a DNA. Every work drawn with it carries your name.",
+  metadataBase: new URL(siteUrl),
+  title: { default: "artistIQ - Your style is sacred", template: "%s | artistIQ" },
+  description,
+  applicationName: "artistIQ",
+  openGraph: { type: "website", siteName: "artistIQ", title: "artistIQ - Your style is sacred", description, url: "/" },
+  twitter: { card: "summary_large_image", title: "artistIQ - Your style is sacred", description },
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
@@ -23,6 +31,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="border-t border-line py-8 text-center text-sm text-muted">
           An artist&apos;s style is sacred.
         </footer>
+        <Analytics />
       </body>
     </html>
   );

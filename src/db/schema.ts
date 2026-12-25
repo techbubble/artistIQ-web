@@ -2,11 +2,11 @@ import {
   pgTable, uuid, text, timestamp, integer, jsonb, pgEnum, index, uniqueIndex, boolean,
 } from "drizzle-orm/pg-core";
 import type { Strand, ArtworkAnalysis, ArtworkFeatures } from "@/lib/dna/types";
-import type { GateVerdict } from "@/lib/draw/types";
+import type { GateVerdict, DrawingReview } from "@/lib/draw/types";
 
 export const visibilityEnum = pgEnum("visibility", ["private", "public"]);
 export const dnaStatusEnum = pgEnum("dna_status", ["draft", "building", "refining", "ready", "failed"]);
-export const drawingStatusEnum = pgEnum("drawing_status", ["pending", "refused", "generating", "ready", "failed"]);
+export const drawingStatusEnum = pgEnum("drawing_status", ["pending", "refused", "generating", "reviewing", "ready", "failed"]);
 export const artworkSourceEnum = pgEnum("artwork_source", ["upload", "demo"]);
 
 export const users = pgTable("users", {
@@ -95,6 +95,9 @@ export const drawings = pgTable("drawings", {
   aspectRatio: text("aspect_ratio").notNull().default("1:1"),
   status: drawingStatusEnum("status").notNull().default("pending"),
   verdict: jsonb("verdict").$type<GateVerdict>(),
+  /** Quality check of the released image (or the best rejected attempt). */
+  review: jsonb("review").$type<DrawingReview>(),
+  attempts: integer("attempts").notNull().default(0),
   /** 12 hex chars embedded in the invisible watermark */
   code: text("code").notNull(),
   pathname: text("pathname"),
@@ -111,6 +114,15 @@ export const drawings = pgTable("drawings", {
   index("drawings_user_idx").on(t.userId, t.createdAt),
   index("drawings_dna_idx").on(t.dnaId, t.createdAt),
 ]);
+
+/** Each /verify check, so we can show how often credit was confirmed. No image or uploader data is kept. */
+export const verifications = pgTable("verifications", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  drawingId: uuid("drawing_id").references(() => drawings.id, { onDelete: "set null" }),
+  found: boolean("found").notNull(),
+  method: text("method"), // "watermark" | "perceptual" | null
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+}, (t) => [index("verifications_created_idx").on(t.createdAt)]);
 
 export type User = typeof users.$inferSelect;
 export type Dna = typeof dnas.$inferSelect;

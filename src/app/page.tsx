@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { DEMO_ARTISTS } from "@/lib/demo";
 import { getDemoDnas } from "@/lib/demo/seed";
+import { SiteStats } from "@/components/site-stats";
 
 export default async function Home() {
   const demoDnas = await getDemoDnas().catch(() => []);
   const slugOf = new Map(demoDnas.map((d) => [d.demoArtist, d.slug]));
   return (
     <div className="space-y-12">
-      <section className="max-w-3xl space-y-7 pt-4">
+      <section className="space-y-7 pt-4">
         <h1 className="font-serif text-6xl leading-[1.02] tracking-tight sm:text-7xl">
           Your style is <span className="italic text-accent">sacred</span>.
         </h1>
@@ -29,9 +30,11 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="space-y-6 pt-24">
+      <SiteStats />
+
+      <section className="space-y-6 pt-4">
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="max-w-2xl space-y-2">
+          <div className="space-y-2">
             <h2 className="h-section">Demo</h2>
             <p className="text-lg text-muted">Six artists, already learned from their public-domain works. Pick one to draw with it now.</p>
           </div>

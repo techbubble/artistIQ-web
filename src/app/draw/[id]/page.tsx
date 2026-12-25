@@ -16,7 +16,8 @@ export default async function DrawingPage({ params }: PageProps<"/draw/[id]">) {
     .where(eq(drawings.id, id));
   if (!row || (!row.d.isPublic && user?.id !== row.d.userId && user?.id !== row.n.ownerId)) notFound();
   const { d, n } = row;
-  const pending = d.status === "pending" || d.status === "generating";
+  const pending = d.status === "pending" || d.status === "generating" || d.status === "reviewing";
+  const r = d.review;
   return (
     <div className="space-y-8">
       <AutoRefresh active={pending} interval={2000} />
@@ -35,15 +36,16 @@ export default async function DrawingPage({ params }: PageProps<"/draw/[id]">) {
             </div>
           ) : d.status === "failed" ? (
             <div className="space-y-5 p-10 text-center">
-              <p className="text-lg text-bad">Something went wrong while drawing.</p>
+              <p className="text-lg text-bad">{r ? "Not released" : "Something went wrong while drawing."}</p>
               <p className="text-[15px] text-muted">{d.error}</p>
+              {r && (r.anomalies.length > 0 || r.violations.length > 0) && <p className="text-[15px] text-muted">Last attempt: {[...r.violations, ...r.anomalies].slice(0, 4).join("; ")}</p>}
               <Link href={`/draw?dna=${n.slug}`} className="btn-primary">Try again</Link>
             </div>
           ) : (
             <div className="space-y-4 p-10 text-center">
               <div className="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-line border-t-accent" />
-              <p className="text-xl">{d.status === "pending" ? `Checking whether ${n.artistName} would make this...` : `Drawing in ${n.artistName}'s hand...`}</p>
-              <p className="text-[15px] text-muted">This usually takes 20 to 40 seconds.</p>
+              <p className="text-xl">{d.status === "pending" ? `Checking whether ${n.artistName} would make this...` : d.status === "reviewing" ? "Inspecting the result against the DNA..." : `Drawing in ${n.artistName}'s hand...`}</p>
+              <p className="text-[15px] text-muted">{d.attempts > 1 ? `Attempt ${d.attempts} of 3: the previous one did not meet the bar.` : "Each drawing is checked for style, fit and defects before it is shown. Usually 30 to 60 seconds."}</p>
             </div>
           )}
         </div>
@@ -64,6 +66,15 @@ export default async function DrawingPage({ params }: PageProps<"/draw/[id]">) {
           <dl className="space-y-5 text-[15px]">
             <div><dt className="label">You asked for</dt><dd>{d.prompt}</dd></div>
             {d.verdict?.verdict === "draw" && <div><dt className="label">How the artist approached it</dt><dd className="leading-relaxed text-muted">{d.verdict.interpretation}</dd></div>}
+            {d.status === "ready" && r && (
+              <div>
+                <dt className="label">Quality check</dt>
+                <dd className="space-y-1">
+                  <p>Style match <span className="font-medium">{Math.round(r.styleMatch * 100)}%</span> · Matches request <span className="font-medium">{Math.round(r.promptMatch * 100)}%</span></p>
+                  <p className="text-muted">{r.anomalies.length ? `Minor notes: ${r.anomalies.join("; ")}` : "No defects found"}{r.attempt > 1 ? ` · passed on attempt ${r.attempt}` : ""}</p>
+                </dd>
+              </div>
+            )}
             <div><dt className="label">Verification code</dt><dd className="font-mono text-muted">{d.code}</dd></div>
           </dl>
           <p className="text-sm leading-relaxed text-muted">The image carries {n.artistName}&apos;s DNA in a visible credit band and an invisible watermark. Anyone can check it on <Link href="/verify" className="underline">Verify</Link>.</p>

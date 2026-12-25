@@ -3,7 +3,7 @@ import { generateText } from "ai";
 import { MODELS } from "@/lib/ai/models";
 import type { Strand } from "@/lib/dna/types";
 
-export async function renderInStyle(opts: { strand: Strand; interpretation: string; aspectRatio: string; references: Buffer[] }) {
+export async function renderInStyle(opts: { strand: Strand; interpretation: string; aspectRatio: string; references: Buffer[]; feedback?: string }) {
   const p = opts.strand.phenotype;
   const text = `Create ONE new, original artwork.
 The attached images are the artist's own works, provided ONLY as style references. Do not reproduce their compositions, figures or exact subjects; compose something new.
@@ -18,7 +18,10 @@ Avoid: ${[...p.boundaries.avoid, ...opts.strand.directives.map((d) => d.text)].j
 No text, letters, signatures, frames, borders or watermarks in the image.
 
 SUBJECT:
-${opts.interpretation}`;
+${opts.interpretation}${opts.feedback ? `
+
+A PREVIOUS ATTEMPT WAS REJECTED. Fix this:
+${opts.feedback}` : ""}`;
 
   const result = await generateText({
     model: MODELS.image,

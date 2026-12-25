@@ -9,7 +9,7 @@ import { DrawForm } from "./draw-form";
 export const metadata = { title: "Draw" };
 export const maxDuration = 300;
 
-const STATUS: Record<string, string> = { pending: "Checking", generating: "Drawing", refused: "Declined", failed: "Failed", ready: "Ready" };
+const STATUS: Record<string, string> = { pending: "Checking", generating: "Drawing", reviewing: "Inspecting", refused: "Declined", failed: "Not released", ready: "Ready" };
 
 export default async function DrawPage({ searchParams }: PageProps<"/draw">) {
   const user = await requireUser("/draw");

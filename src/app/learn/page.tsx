@@ -57,7 +57,7 @@ export default async function LearnPage() {
 
       {demos.length > 0 && (
         <section className="space-y-6 border-t border-line pt-12">
-          <div className="max-w-2xl space-y-2">
+          <div className="space-y-2">
             <h2 className="h-section">See how a DNA is learned</h2>
             <p className="text-lg text-muted">These demo DNAs were learned from public-domain works. Open one to see what was measured and understood in each work.</p>
           </div>

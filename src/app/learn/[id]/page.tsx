@@ -25,7 +25,7 @@ function Section({ title, description, children, aside }: { title: string; descr
   return (
     <section className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="max-w-2xl space-y-1">
+        <div className="space-y-1">
           <h2 className="h-section">{title}</h2>
           {description && <p className="text-[15px] text-muted">{description}</p>}
         </div>
