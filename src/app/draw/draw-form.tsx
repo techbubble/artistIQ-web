@@ -93,10 +93,12 @@ function Picker({ cards, current, onPick, onCancel }: { cards: DnaCard[]; curren
   }, [cards, filter, q]);
   return (
     <section className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <h2 className="h-section">{onCancel ? "Choose a different DNA" : "Choose a DNA"}</h2>
-        {onCancel && <button type="button" onClick={onCancel} className="btn-ghost">Cancel</button>}
-      </div>
+      {onCancel && (
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h2 className="h-section">Choose a different DNA</h2>
+          <button type="button" onClick={onCancel} className="btn-ghost">Cancel</button>
+        </div>
+      )}
       <div className="flex flex-wrap items-center gap-3">
         {tabs.length > 2 && <div className="flex flex-wrap rounded-full border border-line bg-surface p-1">
           {tabs.map(([k, label]) => (

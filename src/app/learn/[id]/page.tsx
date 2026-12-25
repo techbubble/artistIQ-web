@@ -58,6 +58,9 @@ export default async function DnaWorkbench({ params }: PageProps<"/learn/[id]">)
   const demo = dna.demoArtist ? getDemoArtist(dna.demoArtist) : null;
   const canBuild = works.length >= MIN_ARTWORKS && !busy;
   const canUpload = !demo && !busy && works.length < MAX_ARTWORKS;
+  // After learning, only the reference copies still have an image.
+  const shown = works.filter((w) => w.path);
+  const pruned = shown.length < works.length;
 
   return (
     <div className="space-y-14">
@@ -148,7 +151,7 @@ export default async function DnaWorkbench({ params }: PageProps<"/learn/[id]">)
       )}
 
       {works.length > 0 && (
-        <Section title="Works" description={demo ? `${works.length} public-domain works by ${demo.name} from Wikimedia Commons.` : `${works.length} of up to ${MAX_ARTWORKS}. Private to you; never shown to anyone else.`}
+        <Section title="Works" description={demo ? `${works.length} public-domain works by ${demo.name} from Wikimedia Commons.` : pruned ? `Learned from ${works.length} works. The originals were deleted after learning; ${shown.length} small reference copies are kept privately to guide drawings.` : `${works.length} of up to ${MAX_ARTWORKS}. Private to you. Originals are deleted as soon as learning finishes; only 4 small reference copies are kept.`}
           aside={current && !demo ? (
             <form action={startBuild}>
               <input type="hidden" name="id" value={dna.id} />
@@ -156,7 +159,7 @@ export default async function DnaWorkbench({ params }: PageProps<"/learn/[id]">)
             </form>
           ) : undefined}>
           <div className="grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-6">
-            {works.map((w) => (
+            {shown.map((w) => (
               <figure key={w.id} className="group relative aspect-square overflow-hidden rounded-xl border border-line bg-surface-2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={w.source === "demo" ? w.path : `/api/media/artwork/${w.id}?w=400`} alt={w.title ?? ""} className="h-full w-full object-cover" />
@@ -179,7 +182,7 @@ export default async function DnaWorkbench({ params }: PageProps<"/learn/[id]">)
         <section className="space-y-4 rounded-2xl border border-bad/30 p-6">
           <h2 className="text-lg font-medium">Danger zone</h2>
           <div className="flex flex-wrap gap-3">
-            <form action={startOver}><input type="hidden" name="id" value={dna.id} /><ConfirmSubmit className="btn-ghost" disabled={busy} message="Start over? What was learned is forgotten and your uploaded works are deleted.">Start over</ConfirmSubmit></form>
+            <form action={startOver}><input type="hidden" name="id" value={dna.id} /><ConfirmSubmit className="btn-ghost" disabled={busy} message="Start over? What was learned is forgotten and any remaining copies of your works are deleted.">Start over</ConfirmSubmit></form>
             <form action={deleteDna}><input type="hidden" name="id" value={dna.id} /><ConfirmSubmit disabled={busy} message={`Delete "${dna.name}" permanently, including its drawings?`}>Delete DNA</ConfirmSubmit></form>
           </div>
           <p className="text-[15px] text-muted">Start over forgets what was learned and deletes your uploaded works. Delete removes the DNA and every drawing made with it.</p>

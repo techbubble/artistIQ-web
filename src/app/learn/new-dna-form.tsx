@@ -10,7 +10,7 @@ export function NewDnaForm() {
       <input type="hidden" name="source" value="upload" />
       <div className="space-y-1">
         <h2 className="h-section">New DNA</h2>
-        <p className="text-[15px] text-muted">Give it a name. You&apos;ll upload your works on the next screen; they stay private to you.</p>
+        <p className="text-[15px] text-muted">Give it a name. You&apos;ll upload your works on the next screen. They stay private, and the originals are deleted once learning finishes.</p>
       </div>
       <div>
         <label className="label" htmlFor="name">Name</label>

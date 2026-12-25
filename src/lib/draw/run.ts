@@ -30,7 +30,7 @@ export async function runDrawing(id: string, site: string) {
     await db.update(drawings).set({ status: "generating", verdict }).where(eq(drawings.id, id));
     const exIds = ver.strand.learnedFrom.exemplars;
     const refs = exIds.length ? await db.select().from(artworks).where(inArray(artworks.id, exIds)) : [];
-    const references = await Promise.all(refs.map(async (a) => forModel(await loadArtworkBytes(a), 768)));
+    const references = await Promise.all(refs.filter((a) => a.path).map(async (a) => forModel(await loadArtworkBytes(a), 768)));
     const interpretation = verdict.interpretation || d.prompt;
     // Check every drawing; one revision only for a visible defect. Something is always released.
     await db.update(drawings).set({ status: "generating", attempts: 1 }).where(eq(drawings.id, id));

@@ -21,7 +21,7 @@ export default async function DrawingPage({ params }: PageProps<"/draw/[id]">) {
   return (
     <div className="space-y-8">
       <AutoRefresh active={pending} interval={2000} />
-      <Link href="/draw" className="text-[15px] text-muted hover:text-fg">&lsaquo; Draw</Link>
+      <Link href={user?.id === d.userId ? "/draw?tab=drawings" : "/draw"} className="text-[15px] text-muted hover:text-fg">&lsaquo; {user?.id === d.userId ? "Your drawings" : "Draw"}</Link>
       <div className="grid gap-10 lg:grid-cols-[1fr_360px]">
         <div className={`card flex items-center justify-center self-start overflow-hidden ${d.status === "ready" ? "" : "min-h-[480px]"}`}>
           {d.status === "ready" ? (

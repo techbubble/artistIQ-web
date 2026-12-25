@@ -45,7 +45,7 @@ export function Uploader({ dnaId, userId, remaining, large = false }: { dnaId: s
       <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" multiple hidden onChange={(e) => e.target.files && handle(e.target.files)} />
       <span className="text-3xl text-muted">+</span>
       <span className="font-medium">{busy ?? (large ? "Drop your artworks here, or click to choose" : "Add more")}</span>
-      {large && !busy && <span className="text-[15px] text-muted">JPEG, PNG or WebP · up to {remaining} files</span>}
+      {large && !busy && <span className="text-[15px] text-muted">JPEG, PNG or WebP · up to {remaining} files · originals deleted after learning</span>}
       {error && <span className="text-sm text-bad">{error}</span>}
     </div>
   );

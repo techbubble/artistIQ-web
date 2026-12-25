@@ -24,6 +24,7 @@ export async function readDemoFile(publicPath: string) {
 }
 
 export async function loadArtworkBytes(a: Pick<Artwork, "source" | "path">) {
+  if (!a.path) throw new Error("The original of this work was deleted after learning");
   return a.source === "demo" ? readDemoFile(a.path) : readPrivateBlob(a.path);
 }
 
@@ -32,5 +33,6 @@ export async function putPrivate(pathname: string, body: Buffer, contentType: st
 }
 
 export async function deleteBlobs(pathnames: string[]) {
-  if (pathnames.length) await del(pathnames);
+  const real = pathnames.filter(Boolean);
+  if (real.length) await del(real);
 }

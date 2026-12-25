@@ -74,7 +74,11 @@ export const artworks = pgTable("artworks", {
   dnaId: uuid("dna_id").notNull().references(() => dnas.id, { onDelete: "cascade" }),
   ownerId: uuid("owner_id").notNull().references(() => users.id, { onDelete: "cascade" }),
   source: artworkSourceEnum("source").notNull().default("upload"),
-  /** Blob pathname for uploads; public path (e.g. /demo/hokusai/01.jpg) for demo works. */
+  /**
+   * Blob pathname for uploads; public path (e.g. /demo/hokusai/01.jpg) for demo works.
+   * After learning, uploaded originals are deleted: exemplars keep a small reference copy under refs/,
+   * every other upload keeps only its measurements and analysis, with path set to "".
+   */
   path: text("path").notNull(),
   title: text("title"),
   contentType: text("content_type"),

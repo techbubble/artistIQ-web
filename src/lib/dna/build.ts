@@ -2,7 +2,7 @@ import "server-only";
 import { and, asc, eq, max } from "drizzle-orm";
 import { metric } from "@vercel/functions";
 import { db, dnas, dnaVersions, artworks, type Dna } from "@/db";
-import { loadArtworkBytes } from "@/lib/storage";
+import { deleteBlobs, loadArtworkBytes, putPrivate, readPrivateBlob } from "@/lib/storage";
 import { mapLimit } from "@/lib/util";
 import { extractFeatures, aggregateGenome, pickExemplars, describeGenome } from "./features";
 import { analyzeArtwork, synthesizePhenotype, refinePhenotype, forModel } from "./analyze";
@@ -37,9 +37,14 @@ export async function buildDna(dnaId: string, notes?: string | null) {
     await setStatus(dnaId, { status: "building", progress: 2, statusDetail: `Studying ${total} artworks` });
 
     const studied = await mapLimit(works, 5, async (w) => {
-      const buf = await loadArtworkBytes(w);
-      const features = w.features ?? (await extractFeatures(buf));
-      const analysis = w.analysis ?? (await analyzeArtwork(buf));
+      // Originals deleted after an earlier learn: reuse what was measured and seen then.
+      if (!w.path && w.features && w.analysis) {
+        done++;
+        return { id: w.id, features: w.features, analysis: w.analysis, buf: null as Buffer | null };
+      }
+      const buf: Buffer | null = await loadArtworkBytes(w);
+      const features = w.features ?? (await extractFeatures(buf!));
+      const analysis = w.analysis ?? (await analyzeArtwork(buf!));
       await db.update(artworks).set({ features, analysis, width: features.width, height: features.height }).where(eq(artworks.id, w.id));
       done++;
       await setStatus(dnaId, { progress: Math.round(5 + (done / total) * 70), statusDetail: `Studied ${done} of ${total} artworks` });
@@ -48,8 +53,8 @@ export async function buildDna(dnaId: string, notes?: string | null) {
 
     await setStatus(dnaId, { progress: 80, statusDetail: "Synthesizing the strand" });
     const genome = aggregateGenome(studied.map((s) => s.features));
-    const exemplarIds = pickExemplars(studied, genome, 4);
-    const exemplars = await Promise.all(studied.filter((s) => exemplarIds.includes(s.id)).map((s) => forModel(s.buf, 768)));
+    const exemplarIds = pickExemplars(studied.filter((s) => s.buf), genome, 4);
+    const exemplars = await Promise.all(studied.filter((s) => s.buf && exemplarIds.includes(s.id)).map((s) => forModel(s.buf!, 768)));
     const prev = await currentStrand(dna);
     const phenotype = await synthesizePhenotype({
       analyses: studied.map((s) => s.analysis), genomeText: describeGenome(genome),
@@ -77,6 +82,7 @@ export async function buildDna(dnaId: string, notes?: string | null) {
     strand = { ...strand, address };
     const [row] = await db.insert(dnaVersions).values({ dnaId, version, strand, fingerprint: fp, kind: "learn", instruction: notes ?? null }).returning();
     if (!isMinted(dna.address)) await db.update(dnas).set({ address }).where(eq(dnas.id, dnaId));
+    if (!dna.demoArtist) await pruneOriginals(dnaId, exemplarIds);
     await setStatus(dnaId, { status: "ready", progress: 100, statusDetail: null, currentVersionId: row.id });
     metric("dna.build", 1, { outcome: "ok" });
     metric("dna.build_ms", Date.now() - t0, { artworks: String(total > 20 ? "20+" : total) });
@@ -84,6 +90,33 @@ export async function buildDna(dnaId: string, notes?: string | null) {
     console.error("buildDna failed", e);
     metric("dna.build", 1, { outcome: "error" });
     await setStatus(dnaId, { status: "failed", statusDetail: e instanceof Error ? e.message.slice(0, 300) : "Build failed" });
+  }
+}
+
+/**
+ * Privacy: once a DNA is learned, uploaded originals are deleted. The exemplars used to guide drawings
+ * are kept only as small (768px) reference copies; every other work keeps just its measurements and analysis.
+ */
+export async function pruneOriginals(dnaId: string, keep: string[]) {
+  const works = await db.select().from(artworks).where(and(eq(artworks.dnaId, dnaId), eq(artworks.source, "upload")));
+  for (const w of works) {
+    if (!w.path) continue;
+    try {
+      if (keep.includes(w.id)) {
+        if (w.path.startsWith("refs/")) continue;
+        const small = await forModel(await readPrivateBlob(w.path), 768);
+        const ref = `refs/${w.ownerId}/${dnaId}/${w.id}.jpg`;
+        await putPrivate(ref, small, "image/jpeg");
+        await db.update(artworks).set({ path: ref, contentType: "image/jpeg", bytes: small.length }).where(eq(artworks.id, w.id));
+        await deleteBlobs([w.path]);
+      } else {
+        await db.update(artworks).set({ path: "" }).where(eq(artworks.id, w.id));
+        await deleteBlobs([w.path]);
+      }
+    } catch (e) {
+      console.error("pruneOriginals failed", w.id, e);
+      metric("dna.prune", 1, { outcome: "error" });
+    }
   }
 }
 

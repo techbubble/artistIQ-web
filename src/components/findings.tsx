@@ -16,8 +16,12 @@ export function Findings({ works }: { works: Artwork[] }) {
           return (
             <details key={w.id} className="group">
               <summary className="flex cursor-pointer list-none items-center gap-4 p-3 hover:bg-surface">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={w.source === "demo" ? w.path : `/api/media/artwork/${w.id}?w=160`} alt="" className="h-16 w-16 shrink-0 rounded-lg object-cover" loading="lazy" />
+                {w.path ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={w.source === "demo" ? w.path : `/api/media/artwork/${w.id}?w=160`} alt="" className="h-16 w-16 shrink-0 rounded-lg object-cover" loading="lazy" />
+                ) : (
+                  <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-surface-2 text-center text-[11px] leading-tight text-faint">original deleted</span>
+                )}
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-[15px] font-medium">{w.title ?? "Untitled"}</p>
                   <p className="truncate text-sm text-muted">{a.medium} · {a.signatureTraits.slice(0, 2).join(" · ")}</p>

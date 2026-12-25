@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Fraunces, Geist, Geist_Mono } from "next/font/google";
 import { cookies } from "next/headers";
 import { Analytics } from "@vercel/analytics/next";
+import Link from "next/link";
 import { Header } from "@/components/header";
 import "./globals.css";
 
@@ -28,8 +29,14 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       <body className="flex min-h-full flex-col font-sans">
         <Header theme={theme} />
         <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-24 pt-8 sm:px-8 sm:pt-10">{children}</main>
-        <footer className="border-t border-line py-8 text-center text-sm text-muted">
-          Discover your art DNA.
+        <footer className="border-t border-line py-8 text-sm text-muted">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-8">
+            <span>Discover your art DNA.</span>
+            <nav className="flex gap-6">
+              <Link href="/privacy" className="hover:text-fg">Privacy</Link>
+              <Link href="/terms" className="hover:text-fg">Terms</Link>
+            </nav>
+          </div>
         </footer>
         <Analytics />
       </body>
