@@ -1,26 +1,39 @@
 import Link from "next/link";
 import { getUser } from "@/lib/auth/session";
 import { signOut } from "@/app/login/actions";
+import { ThemeToggle } from "./theme-toggle";
+import { NavLinks } from "./nav-links";
 
-export async function Header() {
+export async function Header({ theme }: { theme: "light" | "dark" }) {
   const user = await getUser().catch(() => null);
   return (
-    <header className="sticky top-0 z-20 border-b border-line bg-ink/85 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center gap-8 px-5 sm:px-8">
-        <Link href="/" className="font-serif text-2xl tracking-tight">artist<span className="italic text-accent">IQ</span></Link>
-        <nav className="flex items-center gap-6 text-sm text-muted">
-          <Link href="/draw" className="hover:text-paper">Draw</Link>
-          <Link href="/learn" className="hover:text-paper">Learn</Link>
-          <Link href="/verify" className="hover:text-paper">Verify</Link>
-        </nav>
-        <div className="ml-auto flex items-center gap-4 text-sm">
+    <header className="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur">
+      <div className="mx-auto flex h-[72px] max-w-6xl items-center gap-6 px-5 sm:px-8">
+        <Link href="/" className="font-serif text-[28px] tracking-tight">artist<span className="italic text-accent">IQ</span></Link>
+        <NavLinks />
+        <div className="ml-auto flex items-center gap-3">
+          <ThemeToggle initial={theme} />
           {user ? (
-            <>
-              <span className="hidden text-muted sm:inline">{user.displayName ?? user.email}</span>
-              <form action={signOut}><button className="text-muted hover:text-paper">Sign out</button></form>
-            </>
+            <details className="relative">
+              <summary className="flex h-10 cursor-pointer list-none items-center gap-2 rounded-full border border-line bg-surface pl-1 pr-4 text-[15px] hover:border-fg/40">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-fg text-sm font-semibold uppercase text-bg">{user.email[0]}</span>
+                Account
+              </summary>
+              <div className="absolute right-0 top-12 w-72 space-y-4 rounded-2xl border border-line bg-surface p-5 shadow-lg">
+                <div>
+                  <p className="text-sm text-muted">Signed in as</p>
+                  <p className="truncate text-[15px]">{user.email}</p>
+                </div>
+                <div>
+                  <p className="text-sm text-muted">Your DNAs credit you as</p>
+                  <p className="truncate text-[15px]">{user.displayName ?? "Not set"}</p>
+                  <Link href="/welcome?next=/learn" className="text-sm text-accent hover:underline">Change name</Link>
+                </div>
+                <form action={signOut}><button className="btn-ghost w-full">Sign out</button></form>
+              </div>
+            </details>
           ) : (
-            <Link href="/login" className="btn-ghost !py-1.5">Sign in</Link>
+            <Link href="/login" className="btn-primary !h-10">Sign in</Link>
           )}
         </div>
       </div>

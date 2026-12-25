@@ -28,7 +28,7 @@ ${opts.interpretation}`;
     messages: [{
       role: "user",
       content: [
-        ...opts.references.map((b) => ({ type: "image" as const, image: b, mediaType: "image/jpeg" })),
+        ...opts.references.map((b) => ({ type: "file" as const, data: b, mediaType: "image/jpeg" })),
         { type: "text" as const, text },
       ],
     }],

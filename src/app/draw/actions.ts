@@ -24,7 +24,7 @@ export async function createDrawing(_: DrawState, form: FormData): Promise<DrawS
     or(eq(dnas.slug, slug), eq(dnas.address, dnaName)),
     or(eq(dnas.visibility, "public"), eq(dnas.ownerId, user.id)),
   ));
-  if (!dna) return { error: `No public DNA named "${dnaName}".` };
+  if (!dna) return { error: "That DNA is not available. Pick one of yours or a public one." };
   if (!dna.currentVersionId || dna.status === "building") return { error: `"${dna.name}" is still learning. Try again shortly.` };
 
   const [d] = await db.insert(drawings).values({

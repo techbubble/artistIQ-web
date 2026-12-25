@@ -21,12 +21,12 @@ export default async function Welcome({ searchParams }: PageProps<"/welcome">) {
   return (
     <div className="mx-auto max-w-md space-y-8 pt-12">
       <div className="space-y-2">
-        <h1 className="font-serif text-5xl">How should you be credited?</h1>
-        <p className="text-muted">This name appears on every drawing made with DNA you create. Use the name you sign your work with.</p>
+        <h1 className="h-page">Your artist name</h1>
+        <p className="text-lg text-muted">Every drawing made with a DNA you create is credited to this name. Use the name you sign your work with.</p>
       </div>
       <form action={save} className="space-y-5">
         <input name="name" required minLength={2} maxLength={60} defaultValue={user.displayName ?? ""} className="field text-lg" placeholder="Artist name" autoFocus />
-        <Submit>Continue</Submit>
+        <Submit className="btn-primary btn-lg">Save</Submit>
       </form>
     </div>
   );

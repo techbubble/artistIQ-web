@@ -18,52 +18,57 @@ export default async function DrawingPage({ params }: PageProps<"/draw/[id]">) {
   const { d, n } = row;
   const pending = d.status === "pending" || d.status === "generating";
   return (
-    <div className="grid gap-10 lg:grid-cols-[1fr_340px]">
+    <div className="space-y-8">
       <AutoRefresh active={pending} interval={2000} />
-      <div className="card flex min-h-[420px] items-center justify-center overflow-hidden">
-        {d.status === "ready" ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={`/api/media/drawing/${d.id}`} alt={d.prompt} className="w-full" />
-        ) : d.status === "refused" ? (
-          <div className="max-w-md space-y-4 p-10 text-center">
-            <p className="eyebrow text-bad">Declined</p>
-            <p className="font-serif text-3xl leading-snug">{d.verdict?.reason}</p>
-            {!!d.verdict?.conflicts.length && <p className="text-sm text-muted">Conflicts with: {d.verdict.conflicts.join("; ")}</p>}
-          </div>
-        ) : d.status === "failed" ? (
-          <p className="p-10 text-center text-bad">Generation failed. {d.error}</p>
-        ) : (
-          <div className="space-y-3 p-10 text-center">
-            <div className="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-line border-t-accent" />
-            <p className="text-muted">{d.status === "pending" ? "Asking whether the artist would make this..." : "Drawing in the artist's hand..."}</p>
-            {d.verdict?.interpretation && <p className="mx-auto max-w-md text-sm italic text-faint">{d.verdict.interpretation}</p>}
-          </div>
-        )}
-      </div>
-      <aside className="space-y-6">
-        <div className="flex items-center gap-4">
-          <Sigil address={n.address} size={64} />
-          <div className="min-w-0">
-            <p className="font-serif text-3xl">{n.name}</p>
-            <p className="text-sm text-muted">Style DNA of {n.artistName}</p>
-          </div>
+      <Link href="/draw" className="text-[15px] text-muted hover:text-fg">&lsaquo; Draw</Link>
+      <div className="grid gap-10 lg:grid-cols-[1fr_360px]">
+        <div className="card flex min-h-[480px] items-center justify-center overflow-hidden">
+          {d.status === "ready" ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={`/api/media/drawing/${d.id}`} alt={d.prompt} className="w-full" />
+          ) : d.status === "refused" ? (
+            <div className="max-w-lg space-y-5 p-10 text-center">
+              <p className="text-lg font-medium text-bad">Declined</p>
+              <p className="font-serif text-3xl leading-snug">{d.verdict?.reason}</p>
+              {!!d.verdict?.conflicts.length && <p className="text-[15px] text-muted">Conflicts with: {d.verdict.conflicts.join("; ")}</p>}
+              <Link href={`/draw?dna=${n.slug}`} className="btn-primary btn-lg">Try another subject</Link>
+            </div>
+          ) : d.status === "failed" ? (
+            <div className="space-y-5 p-10 text-center">
+              <p className="text-lg text-bad">Something went wrong while drawing.</p>
+              <p className="text-[15px] text-muted">{d.error}</p>
+              <Link href={`/draw?dna=${n.slug}`} className="btn-primary">Try again</Link>
+            </div>
+          ) : (
+            <div className="space-y-4 p-10 text-center">
+              <div className="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-line border-t-accent" />
+              <p className="text-xl">{d.status === "pending" ? `Checking whether ${n.artistName} would make this...` : `Drawing in ${n.artistName}'s hand...`}</p>
+              <p className="text-[15px] text-muted">This usually takes 20 to 40 seconds.</p>
+            </div>
+          )}
         </div>
-        <dl className="space-y-3 text-sm">
-          <div><dt className="label">Prompt</dt><dd>{d.prompt}</dd></div>
-          {d.verdict?.verdict === "draw" && <div><dt className="label">As the artist would see it</dt><dd className="text-muted">{d.verdict.interpretation}</dd></div>}
-          <div><dt className="label">DNA</dt><dd className="break-all font-mono text-xs text-muted">{n.address}</dd></div>
-          <div><dt className="label">Strand</dt><dd className="font-mono text-xs text-muted">v{row.v} · {row.fp.slice(0, 24)}</dd></div>
-          <div><dt className="label">Verification code</dt><dd className="font-mono text-xs text-muted">{d.code}</dd></div>
-        </dl>
-        {d.status === "ready" && (
-          <div className="flex flex-wrap gap-3">
-            <a href={`/api/media/drawing/${d.id}?download=1`} className="btn-primary">Download</a>
-            <Link href={`/draw?dna=${n.slug}`} className="btn-ghost">Draw again</Link>
+        <aside className="space-y-8">
+          <div className="flex items-center gap-4">
+            <Sigil address={n.address} size={64} />
+            <div className="min-w-0">
+              <p className="font-serif text-3xl leading-tight">{n.name}</p>
+              {n.artistName !== n.name && <p className="text-[15px] text-muted">by {n.artistName}</p>}
+            </div>
           </div>
-        )}
-        {d.status === "refused" && <Link href={`/draw?dna=${n.slug}`} className="btn-ghost">Try another subject</Link>}
-        <p className="text-xs leading-relaxed text-faint">The credit band, an invisible watermark, embedded metadata and a registry entry tie this image to {n.artistName}. Anyone can check it at <Link href="/verify" className="underline">/verify</Link>.</p>
-      </aside>
+          {d.status === "ready" && (
+            <div className="flex flex-col gap-3">
+              <a href={`/api/media/drawing/${d.id}?download=1`} className="btn-accent btn-lg">Download</a>
+              <Link href={`/draw?dna=${n.slug}`} className="btn-ghost">Draw another</Link>
+            </div>
+          )}
+          <dl className="space-y-5 text-[15px]">
+            <div><dt className="label">You asked for</dt><dd>{d.prompt}</dd></div>
+            {d.verdict?.verdict === "draw" && <div><dt className="label">How the artist approached it</dt><dd className="leading-relaxed text-muted">{d.verdict.interpretation}</dd></div>}
+            <div><dt className="label">Verification code</dt><dd className="font-mono text-muted">{d.code}</dd></div>
+          </dl>
+          <p className="text-sm leading-relaxed text-muted">The image carries {n.artistName}&apos;s DNA in a visible credit band and an invisible watermark. Anyone can check it on <Link href="/verify" className="underline">Verify</Link>.</p>
+        </aside>
+      </div>
     </div>
   );
 }

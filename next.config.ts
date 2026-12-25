@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
     "/api/media/artwork/[id]": demoFiles,
   },
   serverExternalPackages: ["sharp"],
+  devIndicators: false,
   turbopack: {
     rules: {
       "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },

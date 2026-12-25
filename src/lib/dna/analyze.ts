@@ -19,7 +19,7 @@ export async function analyzeArtwork(image: Buffer): Promise<ArtworkAnalysis> {
     messages: [{
       role: "user",
       content: [
-        { type: "image", image: await forModel(image), mediaType: "image/jpeg" },
+        { type: "file", data: await forModel(image), mediaType: "image/jpeg" },
         { type: "text", text: "Analyze this artwork. Describe only what is actually visible. Focus on the stylistic choices that would let someone recognize this artist's hand." },
       ],
     }],
@@ -46,7 +46,7 @@ Rules:
     messages: [{
       role: "user",
       content: [
-        ...input.exemplars.map((b) => ({ type: "image" as const, image: b, mediaType: "image/jpeg" })),
+        ...input.exemplars.map((b) => ({ type: "file" as const, data: b, mediaType: "image/jpeg" })),
         {
           type: "text" as const,
           text: `Artist: ${input.artist}

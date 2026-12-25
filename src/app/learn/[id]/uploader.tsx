@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { registerArtwork } from "../actions";
 
-export function Uploader({ dnaId, userId, remaining }: { dnaId: string; userId: string; remaining: number }) {
+export function Uploader({ dnaId, userId, remaining, large = false }: { dnaId: string; userId: string; remaining: number; large?: boolean }) {
   const router = useRouter();
   const input = useRef<HTMLInputElement>(null);
   const [busy, setBusy] = useState<string | null>(null);
@@ -39,12 +39,13 @@ export function Uploader({ dnaId, userId, remaining }: { dnaId: string; userId: 
       onDragLeave={() => setDrag(false)}
       onDrop={(e) => { e.preventDefault(); setDrag(false); handle(e.dataTransfer.files); }}
       onClick={() => !busy && input.current?.click()}
-      className={`flex aspect-square cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border border-dashed p-4 text-center text-sm transition ${drag ? "border-accent bg-accent/5" : "border-line hover:border-muted"}`}
+      className={`flex cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed p-6 text-center transition ${large ? "h-64 w-full text-lg" : "aspect-square text-[15px]"} ${drag ? "border-accent bg-accent/5" : "border-line bg-surface hover:border-fg/40"}`}
     >
       <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" multiple hidden onChange={(e) => e.target.files && handle(e.target.files)} />
-      <span className="text-2xl text-muted">+</span>
-      <span className="text-muted">{busy ?? "Add artworks"}</span>
-      {error && <span className="text-xs text-bad">{error}</span>}
+      <span className="text-3xl text-muted">+</span>
+      <span className="font-medium">{busy ?? (large ? "Drop your artworks here, or click to choose" : "Add more")}</span>
+      {large && !busy && <span className="text-[15px] text-muted">JPEG, PNG or WebP · up to {remaining} files</span>}
+      {error && <span className="text-sm text-bad">{error}</span>}
     </div>
   );
 }

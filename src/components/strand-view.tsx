@@ -3,14 +3,14 @@ import { Palette } from "./palette";
 import { Meter } from "./meter";
 
 function Tags({ items, tone = "" }: { items: string[]; tone?: string }) {
-  return <div className="flex flex-wrap gap-1.5">{items.map((t) => <span key={t} className={`rounded-full border border-line px-2.5 py-1 text-xs ${tone}`}>{t}</span>)}</div>;
+  return <div className="flex flex-wrap gap-2">{items.map((t) => <span key={t} className={`rounded-full border border-line px-3 py-1.5 text-sm ${tone}`}>{t}</span>)}</div>;
 }
 
 export function StrandView({ strand, showPrompt = true }: { strand: Strand; showPrompt?: boolean }) {
   const p = strand.phenotype, g = strand.genome;
   return (
     <div className="space-y-8">
-      <p className="font-serif text-2xl leading-snug text-paper/90">{p.summary}</p>
+      <p className="font-serif text-2xl leading-snug text-fg/90">{p.summary}</p>
       <Palette colors={g.palette} className="h-10" />
       <div className="grid gap-x-10 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
         <Meter label="Line" value={g.straightness.mean} left="organic" right="straight" />
@@ -21,23 +21,23 @@ export function StrandView({ strand, showPrompt = true }: { strand: Strand; show
         <Meter label="Negative space" value={g.negativeSpace.mean} left="dense" right="open" />
       </div>
       <div className="grid gap-8 md:grid-cols-2">
-        <div className="space-y-3"><h4 className="eyebrow">Signature traits</h4><Tags items={p.signatureTraits} /></div>
-        <div className="space-y-3"><h4 className="eyebrow">Subjects and motifs</h4><Tags items={[...p.subjects, ...p.motifs]} /></div>
-        <div className="space-y-3"><h4 className="eyebrow">Would never</h4><Tags items={p.boundaries.never} tone="text-bad border-bad/30" /></div>
-        <div className="space-y-3"><h4 className="eyebrow">Avoids</h4><Tags items={p.boundaries.avoid} tone="text-warn border-warn/30" /></div>
-        <div className="space-y-3"><h4 className="eyebrow">Would embrace</h4><Tags items={p.boundaries.affinities} tone="text-ok border-ok/30" /></div>
-        <div className="space-y-3"><h4 className="eyebrow">Medium and mark</h4><p className="text-sm text-muted">{p.medium}. {p.markMaking}. {p.lineQuality}.</p></div>
+        <div className="space-y-3"><h4 className="text-base font-medium">Signature traits</h4><Tags items={p.signatureTraits} /></div>
+        <div className="space-y-3"><h4 className="text-base font-medium">Subjects and motifs</h4><Tags items={[...p.subjects, ...p.motifs]} /></div>
+        <div className="space-y-3"><h4 className="text-base font-medium">Would never make</h4><Tags items={p.boundaries.never} tone="text-bad border-bad/30" /></div>
+        <div className="space-y-3"><h4 className="text-base font-medium">Avoids</h4><Tags items={p.boundaries.avoid} tone="text-warn border-warn/30" /></div>
+        <div className="space-y-3"><h4 className="text-base font-medium">Would embrace</h4><Tags items={p.boundaries.affinities} tone="text-ok border-ok/30" /></div>
+        <div className="space-y-3"><h4 className="text-base font-medium">Medium and mark</h4><p className="text-[15px] leading-relaxed text-muted">{p.medium}. {p.markMaking}. {p.lineQuality}.</p></div>
       </div>
       {strand.directives.length > 0 && (
         <div className="space-y-3">
-          <h4 className="eyebrow">Artist directives</h4>
-          <ul className="space-y-1.5 text-sm">{strand.directives.map((d) => <li key={d.version + d.text}><span className="mr-2 font-mono text-xs text-faint">v{d.version}</span>{d.text}</li>)}</ul>
+          <h4 className="text-base font-medium">Artist directives</h4>
+          <ul className="space-y-2 text-[15px]">{strand.directives.map((d) => <li key={d.version + d.text}><span className="mr-2 font-mono text-xs text-faint">v{d.version}</span>{d.text}</li>)}</ul>
         </div>
       )}
       {showPrompt && (
-        <details className="rounded-xl border border-line p-4 text-sm">
-          <summary className="cursor-pointer text-muted">Rendering directive</summary>
-          <p className="mt-3 leading-relaxed text-paper/80">{p.stylePrompt}</p>
+        <details className="rounded-xl border border-line p-5 text-[15px]">
+          <summary className="cursor-pointer font-medium">Show the rendering instructions</summary>
+          <p className="mt-3 leading-relaxed text-fg/80">{p.stylePrompt}</p>
         </details>
       )}
     </div>

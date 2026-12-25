@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { cookies } from "next/headers";
 import { Header } from "@/components/header";
 import "./globals.css";
 
@@ -12,14 +13,15 @@ export const metadata: Metadata = {
   description: "Teach an AI your style as a DNA. Every work drawn with it carries your name.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const theme = (await cookies()).get("theme")?.value === "dark" ? "dark" : "light";
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable} ${serif.variable} h-full antialiased`}>
+    <html lang="en" data-theme={theme} className={`${sans.variable} ${mono.variable} ${serif.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">
-        <Header />
+        <Header theme={theme} />
         <main className="mx-auto w-full max-w-6xl flex-1 px-5 pb-24 pt-10 sm:px-8">{children}</main>
-        <footer className="border-t border-line py-8 text-center text-xs text-faint">
-          An artist&apos;s style is sacred. Every drawing carries its DNA, visibly and invisibly.
+        <footer className="border-t border-line py-8 text-center text-sm text-muted">
+          An artist&apos;s style is sacred.
         </footer>
       </body>
     </html>

@@ -7,10 +7,10 @@ export function Copy({ text, label }: { text: string; label?: string }) {
     <button
       type="button"
       onClick={async () => { await navigator.clipboard.writeText(text); setDone(true); setTimeout(() => setDone(false), 1200); }}
-      className="font-mono text-xs text-muted hover:text-paper"
-      title="Copy"
+      className="font-mono text-sm text-muted hover:text-fg"
+      title="Copy DNA address"
     >
-      {done ? "copied" : label ?? text}
+      {done ? "Copied" : label ?? text}
     </button>
   );
 }

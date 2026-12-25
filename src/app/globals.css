@@ -1,31 +1,68 @@
 @import "tailwindcss";
 
-@theme {
-  --color-ink: #121110;
-  --color-ink-2: #1b1a18;
-  --color-ink-3: #24221f;
-  --color-line: #2f2c28;
-  --color-paper: #ece6da;
-  --color-muted: #a39b8c;
-  --color-faint: #6b6458;
-  --color-accent: #d9774b;
-  --color-ok: #8fb37a;
-  --color-warn: #d9b25b;
-  --color-bad: #d76a5e;
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme inline {
+  --color-bg: var(--t-bg);
+  --color-surface: var(--t-surface);
+  --color-surface-2: var(--t-surface-2);
+  --color-line: var(--t-line);
+  --color-fg: var(--t-fg);
+  --color-muted: var(--t-muted);
+  --color-faint: var(--t-faint);
+  --color-accent: var(--t-accent);
+  --color-ok: var(--t-ok);
+  --color-warn: var(--t-warn);
+  --color-bad: var(--t-bad);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
   --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
 }
 
-html { color-scheme: dark; }
-body { background: var(--color-ink); color: var(--color-paper); }
-::selection { background: var(--color-accent); color: var(--color-ink); }
+/* Light is the default; dark only when the user picks it. */
+:root {
+  color-scheme: light;
+  --t-bg: #f7f4ee;
+  --t-surface: #fffdf9;
+  --t-surface-2: #efebe3;
+  --t-line: #e0d9cc;
+  --t-fg: #1a1816;
+  --t-muted: #6b6458;
+  --t-faint: #7f7769;
+  --t-accent: #b8552a;
+  --t-ok: #4f7a3a;
+  --t-warn: #9a6b12;
+  --t-bad: #b23b2e;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --t-bg: #121110;
+  --t-surface: #1b1a18;
+  --t-surface-2: #24221f;
+  --t-line: #2f2c28;
+  --t-fg: #ece6da;
+  --t-muted: #a39b8c;
+  --t-faint: #6b6458;
+  --t-accent: #d9774b;
+  --t-ok: #8fb37a;
+  --t-warn: #d9b25b;
+  --t-bad: #d76a5e;
+}
 
-@utility btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-40; }
-@utility btn-primary { @apply btn bg-paper text-ink hover:bg-white; }
-@utility btn-ghost { @apply btn border border-line text-paper hover:border-muted; }
+body { background: var(--t-bg); color: var(--t-fg); }
+::selection { background: var(--t-accent); color: var(--t-bg); }
+
+html { font-size: 16px; }
+
+@utility btn { @apply inline-flex h-11 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-medium whitespace-nowrap transition disabled:cursor-not-allowed disabled:opacity-40; }
+@utility btn-lg { @apply h-14 px-8 text-base; }
+@utility btn-primary { @apply btn bg-fg text-bg hover:opacity-85; }
+@utility btn-accent { @apply btn bg-accent text-white hover:opacity-90; }
+@utility btn-ghost { @apply btn border border-line bg-surface text-fg hover:border-fg/40; }
 @utility btn-danger { @apply btn border border-bad/40 text-bad hover:bg-bad/10; }
-@utility field { @apply w-full rounded-xl border border-line bg-ink-2 px-4 py-3 text-paper outline-none placeholder:text-faint focus:border-muted; }
-@utility label { @apply mb-2 block text-xs tracking-[0.14em] text-muted uppercase; }
-@utility card { @apply rounded-2xl border border-line bg-ink-2; }
-@utility eyebrow { @apply text-xs tracking-[0.18em] text-muted uppercase; }
+@utility field { @apply w-full rounded-xl border border-line bg-surface px-4 py-3 text-base text-fg outline-none placeholder:text-faint focus:border-fg/50 focus:ring-4 focus:ring-fg/5; }
+@utility label { @apply mb-2 block text-sm font-medium text-fg; }
+@utility card { @apply rounded-2xl border border-line bg-surface; }
+@utility eyebrow { @apply text-sm font-medium text-muted; }
+@utility h-page { @apply font-serif text-5xl leading-[1.05] tracking-tight sm:text-6xl; }
+@utility h-section { @apply font-serif text-3xl leading-tight sm:text-4xl; }
