@@ -9,7 +9,12 @@ export async function Header({ theme }: { theme: "light" | "dark" }) {
   return (
     <header className="sticky top-0 z-20 border-b border-line bg-bg/90 backdrop-blur">
       <div className="mx-auto flex h-[72px] max-w-6xl items-center gap-6 px-5 sm:px-8">
-        <Link href="/" className="font-serif text-[28px] tracking-tight">artist<span className="italic text-accent">IQ</span></Link>
+        <Link href="/" aria-label="artistIQ home" className="shrink-0">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/logo-on-light.svg" alt="artistIQ" className="h-12 w-auto dark:hidden" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/brand/logo-on-dark.svg" alt="artistIQ" className="hidden h-12 w-auto dark:block" />
+        </Link>
         <NavLinks />
         <div className="ml-auto flex items-center gap-3">
           <ThemeToggle initial={theme} />
