@@ -45,7 +45,7 @@ export default async function DrawingPage({ params }: PageProps<"/draw/[id]">) {
             <div className="space-y-4 p-10 text-center">
               <div className="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-line border-t-accent" />
               <p className="text-xl">{d.status === "pending" ? `Checking whether ${n.artistName} would make this...` : d.status === "reviewing" ? "Inspecting the result against the DNA..." : `Drawing in ${n.artistName}'s hand...`}</p>
-              <p className="text-[15px] text-muted">{d.attempts > 1 ? `Attempt ${d.attempts} of 3: the previous one did not meet the bar.` : "Each drawing is checked for style, fit and defects before it is shown. Usually 30 to 60 seconds."}</p>
+              <p className="text-[15px] text-muted">Usually 20 to 40 seconds.</p>
             </div>
           )}
         </div>
