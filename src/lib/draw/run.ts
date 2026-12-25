@@ -7,6 +7,8 @@ import { forModel } from "@/lib/dna/analyze";
 import { inArray } from "drizzle-orm";
 import { gate } from "./gate";
 import { renderInStyle, RenderError } from "./generate";
+import { releasable, reviewDrawing } from "./review";
+import type { DrawingReview } from "./types";
 import { applyProvenance } from "./watermark";
 
 
@@ -30,7 +32,7 @@ export async function runDrawing(id: string, site: string) {
     const refs = exIds.length ? await db.select().from(artworks).where(inArray(artworks.id, exIds)) : [];
     const references = await Promise.all(refs.map(async (a) => forModel(await loadArtworkBytes(a), 768)));
     const interpretation = verdict.interpretation || d.prompt;
-    // One render, released as is. renderInStyle already retries empty responses.
+    // Check every drawing; one revision only for a visible defect. Something is always released.
     await db.update(drawings).set({ status: "generating", attempts: 1 }).where(eq(drawings.id, id));
     let raw: Buffer;
     try {
@@ -42,13 +44,31 @@ export async function runDrawing(id: string, site: string) {
       metric("draw.outcome", 1, { outcome: "no_image" });
       return;
     }
+    await db.update(drawings).set({ status: "reviewing" }).where(eq(drawings.id, id));
+    let review: DrawingReview | null = await reviewDrawing({ strand: ver.strand, interpretation, image: raw, references, aspectRatio: d.aspectRatio })
+      .then((r) => ({ ...r, attempt: 1 }))
+      .catch(() => null);
+    if (review && review.anomalies.length > 0) {
+      await db.update(drawings).set({ status: "generating", attempts: 2 }).where(eq(drawings.id, id));
+      const fixes = [review.fixes, ...review.anomalies.map((a) => "Defect: " + a)].filter(Boolean).join("\n");
+      const second = await renderInStyle({ strand: ver.strand, interpretation, aspectRatio: d.aspectRatio, references, base: raw, feedback: fixes }).catch(() => null);
+      if (second) {
+        await db.update(drawings).set({ status: "reviewing" }).where(eq(drawings.id, id));
+        const r2 = await reviewDrawing({ strand: ver.strand, interpretation, image: second, references, aspectRatio: d.aspectRatio })
+          .then((r) => ({ ...r, attempt: 2 }))
+          .catch(() => null);
+        // Keep the revision unless it came back worse.
+        if (!r2 || r2.anomalies.length <= review.anomalies.length) { raw = second; review = r2 ?? review; }
+      }
+    }
+    metric("draw.review", 1, { outcome: review && releasable(review) ? "clean" : "released_with_notes" });
     const out = await applyProvenance(raw, {
       dnaName: dna.name, artist: dna.artistName, address: dna.address?.startsWith("dna1") ? dna.address : ver.strand.address, code: d.code, site, fingerprint: ver.fingerprint,
     });
     const pathname = `drawings/${d.userId}/${d.id}.png`;
     await putPrivate(pathname, out.full, "image/png");
     await db.update(drawings).set({
-      status: "ready", pathname, width: out.width, height: out.height, hashArt: out.hashArt, hashFull: out.hashFull,
+      status: "ready", review, pathname, width: out.width, height: out.height, hashArt: out.hashArt, hashFull: out.hashFull,
     }).where(eq(drawings.id, id));
     metric("draw.outcome", 1, { outcome: "ok" });
     metric("draw.latency_ms", Date.now() - t0);

@@ -45,7 +45,7 @@ export default async function DrawingPage({ params }: PageProps<"/draw/[id]">) {
             <div className="space-y-4 p-10 text-center">
               <div className="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-line border-t-accent" />
               <p className="text-xl">{d.status === "pending" ? `Checking whether ${n.artistName} would make this...` : d.status === "reviewing" ? "Inspecting the result against the DNA..." : `Drawing in ${n.artistName}'s hand...`}</p>
-              <p className="text-[15px] text-muted">Usually 20 to 40 seconds.</p>
+              <p className="text-[15px] text-muted">{d.attempts > 1 ? "Fixing a defect in the first draft." : "Each drawing gets a quality check. Usually 30 to 60 seconds."}</p>
             </div>
           )}
         </div>
@@ -71,7 +71,7 @@ export default async function DrawingPage({ params }: PageProps<"/draw/[id]">) {
                 <dt className="label">Quality check</dt>
                 <dd className="space-y-1">
                   <p>Style match <span className="font-medium">{Math.round(r.styleMatch * 100)}%</span> · Matches request <span className="font-medium">{Math.round(r.promptMatch * 100)}%</span></p>
-                  <p className="text-muted">{r.notes?.length ? `Minor notes: ${r.notes.join("; ")}` : "No defects found"}{r.attempt > 1 ? ` · passed on attempt ${r.attempt}` : ""}</p>
+                  <p className="text-muted">{r.notes?.length ? `Minor notes: ${r.notes.join("; ")}` : "No defects found"}{r.attempt > 1 ? " · revised once" : ""}</p>
                 </dd>
               </div>
             )}
