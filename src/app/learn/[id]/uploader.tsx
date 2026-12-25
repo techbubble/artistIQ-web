@@ -1,5 +1,5 @@
 "use client";
-import { upload } from "@vercel/blob/client";
+import { uploadPresigned } from "@vercel/blob/client";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { registerArtwork } from "../actions";
@@ -21,7 +21,8 @@ export function Uploader({ dnaId, userId, remaining, large = false }: { dnaId: s
       setBusy(`Uploading ${i} of ${list.length}`);
       try {
         const safe = f.name.replace(/[^a-zA-Z0-9._-]+/g, "_").slice(-80);
-        const blob = await upload(`artworks/${userId}/${dnaId}/${safe}`, f, {
+        const unique = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
+        const blob = await uploadPresigned(`artworks/${userId}/${dnaId}/${unique}-${safe}`, f, {
           access: "private", handleUploadUrl: "/api/upload", clientPayload: dnaId, multipart: f.size > 8 * 1024 * 1024,
         });
         await registerArtwork(dnaId, blob.pathname, f.type, f.size, f.name.replace(/\.[^.]+$/, ""));
